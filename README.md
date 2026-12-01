@@ -63,7 +63,7 @@ Después de la primera carga el juego queda guardado en el navegador (service wo
 3. **Modelo principal (Q-learning):** decide qué ayuda dar (repetir, pista, pista fuerte, quedan dos o te lo muestro) según el perfil del jugador, cuántos errores lleva, la última ayuda y cómo se equivocó.
 4. **Estimador de perfil:** un clasificador bayesiano estima si el estudiante necesita más o menos apoyo a partir de sus últimas 12 partidas.
 
-Durante el juego, el botón del cerebro abre el panel «Así decide la IA». La zona del educador (botón del birrete, se entra manteniendo presionado) tiene los estudiantes, el reporte imprimible de cada uno, la configuración del agente y los ajustes.
+Durante el juego, el botón del cerebro abre el panel «Así decide la IA». La zona del educador (botón del birrete, se entra manteniendo presionado) tiene los estudiantes, la pestaña «Cómo va», los ajustes y la sección técnica «Cómo decide la IA». «Cómo va» resume a cada estudiante en palabras simples y con pictogramas: qué palabras ya reconoce, cuáles practicar, qué le ayuda e ideas para la próxima sesión. El botón «Descargar informe» baja ese resumen en un PDF de una página para el educador o la familia. Los gráficos y datos de la IA quedan en un «Detalle técnico» plegado.
 
 ## Accesibilidad
 

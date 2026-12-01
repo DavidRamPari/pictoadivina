@@ -1,10 +1,11 @@
-const VERSION = "pictoadivina-v14";
+const VERSION = "pictoadivina-v15";
 const INMUTABLE = /\/(vendor|datos\/pictogramas)\//;
 const F = "codigo/frontend/";
 const PY = "codigo/backend/pictoadivina/";
 const BASE = ["./", "index.html", F, F + "index.html", F + "icono.svg", F + "manifest.webmanifest",
   ...["base", "mundo", "juego", "docente"].map((n) => F + "css/" + n + ".css"),
-  ...["main", "arte", "titere", "labios", "escenas", "audio", "datos", "docente", "estado", "ia", "juego", "motor", "mundo", "ui", "util"].map((n) => F + "js/" + n + ".js"),
+  ...["main", "arte", "titere", "labios", "escenas", "audio", "datos", "docente", "estado", "ia", "informe", "juego", "motor", "mundo", "ui", "util"].map((n) => F + "js/" + n + ".js"),
+  F + "vendor/jspdf/jspdf.umd.min.js",
   ...["fredoka-latin-500", "fredoka-latin-600", "fredoka-latin-700", "nunito-latin-600", "nunito-latin-700", "nunito-latin-800"].map((n) => F + "vendor/fuentes/" + n + "-normal.woff2"),
   ...["pyodide.js", "pyodide.mjs", "pyodide.asm.mjs", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"].map((n) => F + "vendor/pyodide/" + n),
   ...["__init__", "datos", "catalogo", "lenguaje", "informacion", "juego", "politicas", "perfil", "simulador", "banco", "progreso", "director", "consejos", "sesion"].map((n) => PY + n + ".py"),

@@ -7,8 +7,9 @@ import { $, $$, el, html, esc, fechaCorta, soloFecha, pct, descargar } from "./u
 import { imagen, aviso, modal, confirmar, NIVEL_FIGURITA } from "./ui.js";
 import { barrasQ, barrasPerfil, listaCandidatos, chipsEstado, NOMBRE_AYUDA, NOMBRE_POLITICA, ORDEN_AYUDAS } from "./ia.js";
 import { formularioEstudiante, abrirDiploma, CREDITOS } from "./mundo.js";
+import { analizar, tituloEstado, descargarInforme, fechaSimple, AVISO, SABE } from "./informe.js";
 
-const PESTANAS = [["estudiantes", "Estudiantes", "persona"], ["reporte", "Reporte", "grafico"], ["agente", "Agente de IA", "cerebro"], ["ajustes", "Ajustes", "ajustes"]];
+const PESTANAS = [["estudiantes", "Estudiantes", "persona"], ["reporte", "Cómo va", "estrella"], ["ajustes", "Ajustes", "ajustes"], ["agente", "Cómo decide la IA", "cerebro"]];
 const NOMBRE_NIVEL = { 3: "oro", 2: "plata", 1: "bronce" };
 let pestana = "estudiantes";
 let elegido = null;
@@ -17,7 +18,7 @@ const porc = (x) => (x == null ? "sin datos" : Math.round(100 * x) + " %");
 
 export function abrirPuerta() {
   const t = html(`<div class="tarjeta puerta" role="dialog" aria-modal="true" aria-label="Zona del educador">
-    <h2>Zona del educador</h2><p>Aquí están los reportes y la configuración. Mantén presionado el botón dos segundos para entrar.</p>
+    <h2>Zona del educador</h2><p>Aquí ves cómo va cada estudiante, descargas su informe y cambias los ajustes. Mantén presionado el botón dos segundos para entrar.</p>
     <div class="acciones"><button class="btn grande puerta-btn"><span class="puerta-avance"></span><span class="puerta-txt">${arte.icono("candado")}Mantén presionado</span></button></div></div>`);
   const m = modal(t);
   const b = $(".puerta-btn", t);
@@ -109,6 +110,36 @@ function cargarDemo(avanzado) {
   pintar();
 }
 
+async function bajarInforme(e, b) {
+  const txt = $("span", b);
+  const antes = txt.textContent;
+  b.disabled = true;
+  txt.textContent = "Preparando…";
+  try {
+    await descargarInforme(e);
+    aviso("Se descargó el informe de " + e.apodo + ".");
+  } catch (err) {
+    aviso("No se pudo crear el informe: " + err.message, "error");
+  } finally {
+    b.disabled = false;
+    txt.textContent = antes;
+  }
+}
+
+function botonInforme(e, etiqueta = "Descargar informe", clase = "") {
+  const b = boton(etiqueta, "descargar", () => bajarInforme(e, b), clase);
+  if (!e.historial.length) {
+    b.disabled = true;
+    b.title = "Aparece cuando juegue su primera adivinanza";
+  }
+  return b;
+}
+
+function sello(r) {
+  const s = el("span", "cv-chip e-" + r.estado, tituloEstado(r));
+  return s;
+}
+
 function tabEstudiantes(main) {
   const cab = cabecera("Estudiantes", "Usa apodos o códigos, no nombres completos. Los datos se guardan solo en este navegador.");
   $(".d-acc", cab).append(boton("Agregar estudiante", "mas", () => editar(null), ""), boton("Demo: 4 aventuras jugadas", "persona", () => cargarDemo(false)),
@@ -116,26 +147,29 @@ function tabEstudiantes(main) {
   main.appendChild(cab);
   const activo = datos.activo().id;
   const caja = el("div", "d-tabla-caja");
-  const t = html(`<table class="d-tabla ancha"><thead><tr><th>Estudiante</th><th>Partidas</th><th>Figuritas</th><th>Primer intento</th><th>Perfil estimado</th><th>Nivel</th>
-    <th>Última partida</th><th><span class="solo-lector">Acciones</span></th></tr></thead><tbody></tbody></table>`);
+  const t = html(`<table class="d-tabla ancha"><thead><tr><th>Estudiante</th><th>Cómo va</th><th>Figuritas</th><th>Adivinanzas</th><th>Última vez</th>
+    <th><span class="solo-lector">Acciones</span></th></tr></thead><tbody></tbody></table>`);
   datos.estudiantes().forEach((e) => {
-    const pr = motor.progreso(e.historial);
-    const ultima = e.historial.length ? fechaCorta(e.historial[e.historial.length - 1].fecha) : "sin partidas";
+    const r = analizar(e);
+    const pr = r.pr;
+    const ultima = e.historial.length ? fechaSimple(e.historial[e.historial.length - 1].fecha) : "todavía no juega";
     const tr = html(`<tr><td><div class="d-est">${arte.avatar(e.avatar)}<div><b></b>${e.id === activo ? `<small class="d-ahora">juega ahora</small>` : ""}</div></div></td>
-      <td>${pr.partidas}</td><td><div class="d-fig"><span>${pr.total}/24</span><div class="mini-barra"><i style="width:${pct(pr.total, 24)}%"></i></div></div></td>
-      <td>${porc(pr.tasas.primer_intento)}</td><td>${pr.partidas >= 3 ? pr.perfil.perfil : `medio<small class="d-sub">inicial</small>`}</td><td>${pr.nivel.nivel}<small class="d-sub">${["valle", "selva", "nevado"][pr.nivel.nivel - 1]}</small></td><td>${ultima}</td><td><div class="d-fila-acc"></div></td></tr>`);
+      <td class="d-como"></td><td><div class="d-fig"><span>${pr.total}/24</span><div class="mini-barra"><i style="width:${pct(pr.total, 24)}%"></i></div></div></td>
+      <td>${pr.partidas}</td><td>${ultima}</td><td><div class="d-fila-acc"></div></td></tr>`);
     $("b", tr).textContent = e.apodo;
+    $(".d-como", tr).appendChild(sello(r));
     const acc = $(".d-fila-acc", tr);
     if (e.id !== activo) acc.appendChild(boton("Juega ahora", "jugar", () => {
       datos.activar(e.id);
       app.progreso = null;
       pintar();
     }));
-    acc.appendChild(boton("Reporte", "grafico", () => {
+    acc.appendChild(boton("Cómo va", "estrella", () => {
       elegido = e.id;
       pestana = "reporte";
       pintar();
     }));
+    acc.appendChild(botonInforme(e, "Informe", "blanco"));
     const lapiz = boton("Editar", "editar", () => editar(e));
     lapiz.classList.add("solo-icono");
     lapiz.title = "Editar";
@@ -219,14 +253,24 @@ function resumenTexto(e, pr) {
   return frases;
 }
 
+function pictos(lista) {
+  const g = el("div", "cv-pictos");
+  lista.forEach((f) => {
+    const t = el("div", "cv-pic");
+    t.append(imagen(f, "cv-img"), el("b", null, f.label));
+    g.appendChild(t);
+  });
+  return g;
+}
+
 function tabReporte(main) {
   const e = datos.estudiante(elegido);
-  const pr = motor.progreso(e.historial);
+  const r = analizar(e);
+  const pr = r.pr;
   const h = e.historial;
-  const rango = h.length ? h.length + (h.length === 1 ? " partida" : " partidas") + " entre el " + soloFecha(h[0].fecha) + " y el " + soloFecha(h[h.length - 1].fecha) : "Sin partidas todavía";
   const cab = html(`<div class="d-titulo"><div class="d-quien">${arte.avatar(e.avatar)}<div><h2></h2><p class="d-nota"></p></div></div><div class="d-acc no-imprime"></div></div>`);
-  $("h2", cab).textContent = "Reporte de " + e.apodo;
-  $(".d-nota", cab).textContent = rango + ". Generado el " + soloFecha() + ".";
+  $("h2", cab).textContent = "Cómo va " + e.apodo;
+  $(".d-nota", cab).textContent = h.length ? (h.length === 1 ? "1 adivinanza " : h.length + " adivinanzas ") + r.periodo + "." : "Todavía no hay partidas guardadas.";
   const sel = html(`<select aria-label="Estudiante"></select>`);
   datos.estudiantes().forEach((x) => {
     const o = el("option", null, x.apodo);
@@ -238,14 +282,77 @@ function tabReporte(main) {
     elegido = sel.value;
     pintar();
   });
-  $(".d-acc", cab).append(sel, boton("Imprimir", "imprimir", () => {
-    document.body.classList.add("imprime-reporte");
-    window.print();
-    setTimeout(() => document.body.classList.remove("imprime-reporte"), 500);
-  }, ""), boton("Descargar CSV", "descargar", () => descargar("pictoadivina_" + e.apodo.replace(/[^\w-]+/g, "_") + ".csv", datos.csv(e), "text/csv;charset=utf-8")),
-  boton(pr.total >= 24 ? "Diploma" : "Constancia", "diploma", () => abrirDiploma(e)));
+  $(".d-acc", cab).append(sel, botonInforme(e), boton(pr.total >= 24 ? "Diploma" : "Constancia", "diploma", () => abrirDiploma(e)));
   main.appendChild(cab);
 
+  const cv = el("div", "cv");
+  const estado = html(`<section class="cv-estado e-${r.estado}"><h3 class="cv-sello"></h3><ul class="cv-frases"></ul></section>`);
+  $(".cv-sello", estado).textContent = tituloEstado(r);
+  r.frases.forEach((f) => $(".cv-frases", estado).appendChild(el("li", null, f)));
+  cv.appendChild(estado);
+
+  if (h.length) {
+    const cifras = el("div", "cv-cifras");
+    [[r.primera, "acierta a la primera"], [r.total + " de 24", "figuritas del álbum"], [String(r.aventuras), r.aventuras === 1 ? "aventura terminada" : "aventuras terminadas"]].forEach(([v, t]) => {
+      const c = html(`<div class="cv-cifra"><b></b><span></span></div>`);
+      $("b", c).textContent = v;
+      $("span", c).textContent = t;
+      cifras.appendChild(c);
+    });
+    cv.appendChild(cifras);
+
+    const fila = el("div", "cv-fila");
+    const c1 = tarjeta("Palabras que ya reconoce", r.sabe.length ? SABE : "Todavía no hay palabras que acierte siempre a la primera. Aparecen aquí cuando lo logra.");
+    if (r.sabe.length) c1.appendChild(pictos(r.sabe));
+    const c2 = tarjeta("Palabras para practicar", r.practicar.length ? "" : "Ninguna por ahora: no hay palabras que le estén costando.");
+    if (r.practicar.length) c2.appendChild(pictos(r.practicar));
+    if (r.resto) c2.appendChild(el("p", "d-nota cv-resto", r.resto));
+    fila.append(c1, c2);
+    cv.appendChild(fila);
+  }
+
+  const fila2 = el("div", "cv-fila");
+  if (h.length) {
+    const c3 = tarjeta("Qué le ayuda");
+    r.ayuda.forEach((t) => c3.appendChild(el("p", "cv-texto", t)));
+    fila2.appendChild(c3);
+  }
+  const c4 = tarjeta("Ideas para la próxima sesión");
+  const ol = el("ol", "d-pasos cv-ideas");
+  r.ideas.forEach((t) => ol.appendChild(el("li", null, t)));
+  c4.appendChild(ol);
+  fila2.appendChild(c4);
+  cv.appendChild(fila2);
+  cv.appendChild(el("p", "d-pie", AVISO));
+  main.appendChild(cv);
+
+  if (h.length) {
+    const det = html(`<details class="d-tecnico no-imprime"><summary>Detalle técnico: gráficos y datos de la IA</summary><div class="d-tecnico-cuerpo"></div></details>`);
+    det.addEventListener("toggle", () => {
+      if (det.open && !det.dataset.listo) {
+        det.dataset.listo = "1";
+        detalleTecnico(e, pr, $(".d-tecnico-cuerpo", det));
+      }
+    });
+    main.appendChild(det);
+  }
+}
+
+function detalleTecnico(e, pr, main) {
+  const h = e.historial;
+  const acc = el("div", "d-fila-acc");
+  acc.append(boton("Imprimir", "imprimir", () => {
+    const det = main.closest("details");
+    det.classList.remove("no-imprime");
+    document.body.classList.add("imprime-reporte");
+    window.print();
+    setTimeout(() => {
+      document.body.classList.remove("imprime-reporte");
+      det.classList.add("no-imprime");
+    }, 500);
+  }), boton("Descargar CSV", "descargar", () => descargar("pictoadivina_" + e.apodo.replace(/[^\w-]+/g, "_") + ".csv", datos.csv(e), "text/csv;charset=utf-8")));
+  main.appendChild(acc);
+  main.appendChild(el("p", "d-nota", "Esta parte muestra los datos con los que trabaja la IA. Para el educador y la familia basta con el resumen de arriba o el informe en PDF."));
   const kpis = el("div", "kpis");
   kpis.append(kpi(String(pr.partidas), "partidas jugadas", pr.aventuras + (pr.aventuras === 1 ? " aventura completa" : " aventuras completas")),
     kpi(porc(pr.tasas.autonoma), "acierta por sí mismo", "sin «quedan dos» ni «te lo muestro»"),
@@ -260,7 +367,7 @@ function tabReporte(main) {
   else c1.appendChild(el("p", "d-vacio", "Aparece cuando juegue su primera partida."));
   rejilla.appendChild(c1);
 
-  const c2 = tarjeta("Resumen para el educador", "", "resumen");
+  const c2 = tarjeta("Resumen técnico", "", "resumen");
   const ul = el("ul", "d-lista");
   resumenTexto(e, pr).forEach((f) => ul.appendChild(el("li", null, f)));
   c2.appendChild(ul);
@@ -330,7 +437,6 @@ function tabReporte(main) {
   }
   rejilla.appendChild(c7);
   main.appendChild(rejilla);
-  main.appendChild(el("p", "d-pie", "Las cifras salen solo de las partidas guardadas en este navegador. El perfil y el dominio son estimaciones del juego, no un diagnóstico."));
 }
 
 function grupo(etiqueta, opciones, actual, alElegir) {
@@ -354,15 +460,13 @@ function tabAgente(main) {
   const info = motor.info();
   const tabla = motor.tablaQ();
   const e = datos.estudiante(elegido);
-  main.appendChild(cabecera("Agente de IA", "Tres piezas trabajan juntas: el director elige la palabra y el nivel, la ganancia de información (ID3) elige el contenido de cada pista y el agente Q-learning decide qué ayuda dar después de cada error."));
+  main.appendChild(cabecera("Cómo decide la IA", "Esta sección es técnica. Tres piezas trabajan juntas: el director elige la palabra y el nivel, la ganancia de información (ID3) elige el contenido de cada pista y el agente Q-learning decide qué ayuda dar después de cada error."));
   const rejilla = el("div", "d-rejilla");
 
-  const c1 = tarjeta("Configuración del juego", "Se aplica desde la siguiente adivinanza.");
+  const c1 = tarjeta("Configuración del agente", "Se aplica desde la siguiente adivinanza. El nivel y el largo de las aventuras están en Ajustes.");
   c1.append(
     grupo("Agente de ayudas", [["q_learning", "Q-learning"], ["escalera_id3", "Escalera ID3 (baseline)"], ["aleatoria", "Al azar"]], a.politica, (v) => datos.cambiarAjuste("politica", v)),
-    grupo("Perfil del estudiante", [["auto", "Automático"], ["bajo", "Bajo"], ["medio", "Medio"], ["alto", "Alto"]], a.perfil, (v) => datos.cambiarAjuste("perfil", v)),
-    grupo("Nivel", [["auto", "Automático"], ["1", "1 · Valle (4)"], ["2", "2 · Selva (6)"], ["3", "3 · Nevado (8)"]], a.nivel, (v) => datos.cambiarAjuste("nivel", v)),
-    grupo("Adivinanzas por aventura", [[3, "3"], [5, "5"], [8, "8"]], a.estaciones, (v) => datos.cambiarAjuste("estaciones", Number(v))));
+    grupo("Perfil del estudiante", [["auto", "Automático"], ["bajo", "Bajo"], ["medio", "Medio"], ["alto", "Alto"]], a.perfil, (v) => datos.cambiarAjuste("perfil", v)));
   rejilla.appendChild(c1);
 
   const c2 = tarjeta("Juego libre", "Para practicar una palabra o mostrar cómo decide el agente. La partida se guarda en el historial de " + datos.activo().apodo + ".");
@@ -502,6 +606,12 @@ function interruptor(etiqueta, detalle, clave, alCambiar) {
 function tabAjustes(main) {
   main.appendChild(cabecera("Ajustes"));
   const rejilla = el("div", "d-rejilla");
+  const a = datos.ajustes();
+  const c0 = tarjeta("Juego", "En automático, el juego sube o baja de nivel según cómo le va a cada estudiante. Los cambios se aplican desde la siguiente aventura.");
+  c0.append(
+    grupo("Nivel", [["auto", "Automático"], ["1", "Valle: 4 dibujos"], ["2", "Selva: 6 dibujos"], ["3", "Nevado: 8 dibujos"]], a.nivel, (v) => datos.cambiarAjuste("nivel", v)),
+    grupo("Adivinanzas por aventura", [[3, "3"], [5, "5"], [8, "8"]], a.estaciones, (v) => datos.cambiarAjuste("estaciones", Number(v))));
+  rejilla.appendChild(c0);
   const c1 = tarjeta("Sonido y movimiento");
   c1.append(interruptor("Sonido", "Voz y efectos. También se cambia con el botón del parlante.", "sonido", () => document.dispatchEvent(new Event("pictoadivina:ajustes"))),
     interruptor("Voz", "Lee las adivinanzas y las ayudas con la voz en español del dispositivo.", "voz"),

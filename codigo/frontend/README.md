@@ -8,7 +8,7 @@ Página estática sin paso de compilación. Al abrirse carga Pyodide desde `vend
 | `css/base.css` | Colores, tipografía, botones, Yachi y sus expresiones, figuritas |
 | `css/mundo.css` | Inicio (noche y día), globo de Yachi, mapa de la aventura, premio, álbum y diploma |
 | `css/juego.css` | Pantalla de la adivinanza y panel «Así decide la IA» |
-| `css/docente.css` | Zona del educador (tema oscuro) y estilos de impresión |
+| `css/docente.css` | Zona del educador (tema oscuro), resumen «Cómo va» y estilos de impresión |
 | `js/main.js` | Arranque, ajustes globales y teclado |
 | `js/arte.js` | Dibujos en SVG: Yachi (armado por partes, con articulaciones y párpados; las alas se calculan con `formaAla` y van pegadas al cuerpo), su ropa (chullo andino con orejeras, trenzas y pompones, cuya punta se dobla con `formaChullo`; moño, bufanda, lentes, sombrero de explorador, birrete, corona y capa de rey), íconos, medallas, figuritas y dibujos de los estudiantes |
 | `js/titere.js` | Animación de Yachi: resortes de segundo orden, estados de ánimo, acciones (saludar, celebrar, despertar, saltar), parpadeo, mirada (solo mira algo cuando el juego se lo pide, por ejemplo la tarjeta elegida; no sigue el mouse), respiración, alas que se abren desde el hombro con la punta que se queda atrás al moverse, física de los adornos (orejas, punta y orejeras del chullo, trenzas, pompones, bufanda, moño, capa, borla del birrete, sombrero y corona) y gestos al hablar |
@@ -22,13 +22,15 @@ Página estática sin paso de compilación. Al abrirse carga Pyodide desde `vend
 | `js/mundo.js` | Inicio (despertar a Yachi, saludo y consejos), «¿Quién juega?», mapa, premio, fin de la aventura, álbum y diploma |
 | `js/juego.js` | Pantalla de la adivinanza |
 | `js/ia.js` | Panel «Así decide la IA» y gráficos de valores Q |
-| `js/docente.js` | Zona del educador: estudiantes, reporte, agente de IA y ajustes |
+| `js/docente.js` | Zona del educador: estudiantes, «Cómo va» (con el detalle técnico plegado), ajustes y «Cómo decide la IA» |
+| `js/informe.js` | Resumen en palabras simples de cada estudiante (estado, palabras que reconoce y que debe practicar, ayuda que le sirve e ideas para la próxima sesión) y el informe en PDF que se descarga con jsPDF (`vendor/jspdf`) |
 
 - **Jugar:** un solo botón principal por pantalla; se responde tocando o con las teclas 1 a 8, y la tecla R repite la voz.
 - **Accesibilidad:** pictogramas grandes con su palabra, alto contraste, voz en cada mensaje y opción de animaciones suaves. También respeta la preferencia de movimiento reducido del sistema.
 - **Modo narrador:** está activado por defecto. La voz cuenta lo que pasa y Yachi no mueve el pico: responde con gestos (asiente, celebra, anima). Si se apaga en Ajustes de la zona del educador, Yachi habla con el pico sincronizado (`labios.js`).
 - **Yachi animado:** cada Yachi grande (inicio, mapa, adivinanza, final y ropero) es un títere: `titere.animar(nodo)` lo arma desde los `data-h` (nombre de la pieza) y `data-p` (punto de giro) del SVG. Con animaciones suaves los movimientos grandes bajan a un tercio y no hay saltos. Los Yachi pequeños (botones, diploma) quedan quietos. Los gestos se pueden probar con `titere.de(nodo).accion("asiente")` desde la consola.
 - **Voz:** el navegador no deja hablar a una página hasta que el usuario la toca. Por eso, al abrir el juego, Yachi duerme y el primer toque («Despertar a Yachi») lo despierta; desde ahí la voz narra sola.
+- **Informe para el educador:** «Descargar informe» arma un PDF A4 con el resumen de «Cómo va» y los pictogramas con su atribución a ARASAAC. La librería jsPDF se carga solo cuando se usa y el service worker la guarda para que funcione sin conexión.
 - **Datos:** todo se guarda en el `localStorage` del navegador (clave `pictoadivina.v2`), por estudiante (apodo o código, sin datos personales). Nada se envía a un servidor. Desde Ajustes se descarga y se restaura una copia.
 - **Sin conexión:** el service worker `sw.js` (en la raíz del proyecto) guarda los archivos después de la primera carga; `manifest.webmanifest` permite instalar el juego.
 - **Pruebas:** con `?prueba` al final de la dirección queda disponible `window.PICTOADIVINA` para las pruebas automáticas.
