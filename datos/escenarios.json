@@ -1,0 +1,316 @@
+{
+ "escenarios": [
+  {
+   "id": "E01",
+   "nivel": 1,
+   "tablero": [
+    "perro",
+    "gato",
+    "vaca",
+    "gallina"
+   ],
+   "objetivo": "vaca"
+  },
+  {
+   "id": "E02",
+   "nivel": 1,
+   "tablero": [
+    "pez",
+    "perro",
+    "pajaro",
+    "caballo"
+   ],
+   "objetivo": "pez"
+  },
+  {
+   "id": "E03",
+   "nivel": 1,
+   "tablero": [
+    "cuchara",
+    "cama",
+    "lapiz",
+    "pelota"
+   ],
+   "objetivo": "cuchara"
+  },
+  {
+   "id": "E04",
+   "nivel": 1,
+   "tablero": [
+    "vaso",
+    "zapato",
+    "libro",
+    "jabon"
+   ],
+   "objetivo": "jabon"
+  },
+  {
+   "id": "E05",
+   "nivel": 2,
+   "tablero": [
+    "vaca",
+    "caballo",
+    "cerdo",
+    "oveja",
+    "gallina",
+    "pato"
+   ],
+   "objetivo": "oveja"
+  },
+  {
+   "id": "E06",
+   "nivel": 2,
+   "tablero": [
+    "perro",
+    "gato",
+    "conejo",
+    "pajaro",
+    "pez",
+    "rana"
+   ],
+   "objetivo": "conejo"
+  },
+  {
+   "id": "E07",
+   "nivel": 2,
+   "tablero": [
+    "cuchara",
+    "vaso",
+    "plato",
+    "cepillo",
+    "jabon",
+    "lapiz"
+   ],
+   "objetivo": "plato"
+  },
+  {
+   "id": "E08",
+   "nivel": 2,
+   "tablero": [
+    "silla",
+    "cama",
+    "zapato",
+    "libro",
+    "mochila",
+    "pelota"
+   ],
+   "objetivo": "mochila"
+  },
+  {
+   "id": "E09",
+   "nivel": 3,
+   "tablero": [
+    "perro",
+    "gato",
+    "gallina",
+    "pez",
+    "cuchara",
+    "pelota",
+    "cama",
+    "libro"
+   ],
+   "objetivo": "gallina"
+  },
+  {
+   "id": "E10",
+   "nivel": 3,
+   "tablero": [
+    "vaca",
+    "pato",
+    "rana",
+    "conejo",
+    "vaso",
+    "lapiz",
+    "zapato",
+    "jabon"
+   ],
+   "objetivo": "zapato"
+  },
+  {
+   "id": "E11",
+   "nivel": 3,
+   "tablero": [
+    "gallina",
+    "pato",
+    "pez",
+    "rana",
+    "pelota",
+    "plato",
+    "silla",
+    "cepillo"
+   ],
+   "objetivo": "pelota"
+  },
+  {
+   "id": "E12",
+   "nivel": 3,
+   "tablero": [
+    "pajaro",
+    "gato",
+    "conejo",
+    "cerdo",
+    "libro",
+    "mochila",
+    "cama",
+    "vaso"
+   ],
+   "objetivo": "gato"
+  },
+  {
+   "id": "E13",
+   "nivel": 1,
+   "tablero": [
+    "perro",
+    "pez",
+    "caballo",
+    "pato"
+   ],
+   "objetivo": "perro"
+  },
+  {
+   "id": "E14",
+   "nivel": 1,
+   "tablero": [
+    "rana",
+    "gato",
+    "oveja",
+    "gallina"
+   ],
+   "objetivo": "rana"
+  },
+  {
+   "id": "E15",
+   "nivel": 1,
+   "tablero": [
+    "cama",
+    "vaso",
+    "cepillo",
+    "pelota"
+   ],
+   "objetivo": "cama"
+  },
+  {
+   "id": "E16",
+   "nivel": 1,
+   "tablero": [
+    "lapiz",
+    "plato",
+    "zapato",
+    "silla"
+   ],
+   "objetivo": "lapiz"
+  },
+  {
+   "id": "E17",
+   "nivel": 2,
+   "tablero": [
+    "caballo",
+    "conejo",
+    "perro",
+    "gallina",
+    "rana",
+    "pajaro"
+   ],
+   "objetivo": "caballo"
+  },
+  {
+   "id": "E18",
+   "nivel": 2,
+   "tablero": [
+    "pato",
+    "gallina",
+    "pajaro",
+    "pez",
+    "rana",
+    "cerdo"
+   ],
+   "objetivo": "pato"
+  },
+  {
+   "id": "E19",
+   "nivel": 2,
+   "tablero": [
+    "vaso",
+    "cuchara",
+    "plato",
+    "jabon",
+    "libro",
+    "mochila"
+   ],
+   "objetivo": "vaso"
+  },
+  {
+   "id": "E20",
+   "nivel": 2,
+   "tablero": [
+    "cepillo",
+    "plato",
+    "cuchara",
+    "lapiz",
+    "zapato",
+    "pelota"
+   ],
+   "objetivo": "cepillo"
+  },
+  {
+   "id": "E21",
+   "nivel": 3,
+   "tablero": [
+    "cerdo",
+    "vaca",
+    "oveja",
+    "perro",
+    "plato",
+    "silla",
+    "zapato",
+    "cepillo"
+   ],
+   "objetivo": "cerdo"
+  },
+  {
+   "id": "E22",
+   "nivel": 3,
+   "tablero": [
+    "pajaro",
+    "gallina",
+    "pato",
+    "gato",
+    "lapiz",
+    "libro",
+    "vaso",
+    "cama"
+   ],
+   "objetivo": "pajaro"
+  },
+  {
+   "id": "E23",
+   "nivel": 3,
+   "tablero": [
+    "silla",
+    "vaso",
+    "mochila",
+    "pelota",
+    "conejo",
+    "caballo",
+    "pez",
+    "rana"
+   ],
+   "objetivo": "silla"
+  },
+  {
+   "id": "E24",
+   "nivel": 3,
+   "tablero": [
+    "libro",
+    "lapiz",
+    "mochila",
+    "plato",
+    "conejo",
+    "oveja",
+    "gallina",
+    "pato"
+   ],
+   "objetivo": "libro"
+  }
+ ]
+}

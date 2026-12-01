@@ -1,0 +1,10 @@
+politica,ayuda,veces,acierta_en_el_siguiente_toque_%
+Escalera ID3 (baseline),Pista,2221,57.2
+Escalera ID3 (baseline),Pista fuerte,1209,71.9
+Escalera ID3 (baseline),Te lo muestro,157,100.0
+Escalera ID3 (baseline),Quedan dos,274,66.8
+Q-learning,Pista fuerte,1522,69.1
+Q-learning,Repetir,1707,73.0
+Q-learning,Te lo muestro,85,100.0
+Q-learning,Pista,131,61.8
+Q-learning,Quedan dos,17,88.2

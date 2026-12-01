@@ -1,0 +1,954 @@
+{
+ "fuente": {
+  "nombre": "ARASAAC",
+  "autor": "Sergio Palao",
+  "licencia": "CC BY-NC-SA 4.0",
+  "propiedad": "Gobierno de Aragón (España)",
+  "url": "https://arasaac.org"
+ },
+ "atributos": {
+  "comunes": {
+   "animal": [
+    "vive_en",
+    "cubierto_de",
+    "patas",
+    "tamano",
+    "come"
+   ],
+   "objeto": [
+    "esta_en",
+    "uso",
+    "tamano",
+    "forma"
+   ]
+  },
+  "fuertes": {
+   "animal": [
+    "sonido",
+    "rasgo"
+   ],
+   "objeto": [
+    "sirve_para"
+   ]
+  }
+ },
+ "respuestas": {
+  "perro": {
+   "nombre": "perro",
+   "emoji": "🐶",
+   "categoria": "animal",
+   "arasaac": 7202,
+   "vive_en": [
+    "casa"
+   ],
+   "cubierto_de": [
+    "pelo"
+   ],
+   "patas": 4,
+   "tamano": "*",
+   "come": [
+    "carne"
+   ],
+   "sonido": "guau guau",
+   "rasgo": [
+    "hueso",
+    "Le gusta morder huesos"
+   ]
+  },
+  "gato": {
+   "nombre": "gato",
+   "emoji": "🐱",
+   "categoria": "animal",
+   "arasaac": 7114,
+   "vive_en": [
+    "casa"
+   ],
+   "cubierto_de": [
+    "pelo"
+   ],
+   "patas": 4,
+   "tamano": [
+    "pequeño"
+   ],
+   "come": [
+    "carne"
+   ],
+   "sonido": "miau",
+   "rasgo": [
+    "ratón",
+    "Le gusta perseguir ratones"
+   ]
+  },
+  "conejo": {
+   "nombre": "conejo",
+   "emoji": "🐰",
+   "categoria": "animal",
+   "arasaac": 2351,
+   "vive_en": [
+    "casa",
+    "granja"
+   ],
+   "cubierto_de": [
+    "pelo"
+   ],
+   "patas": 4,
+   "tamano": [
+    "pequeño"
+   ],
+   "come": [
+    "hierba"
+   ],
+   "sonido": null,
+   "rasgo": [
+    "oreja",
+    "Tiene orejas largas"
+   ]
+  },
+  "pajaro": {
+   "nombre": "pájaro",
+   "emoji": "🐦",
+   "categoria": "animal",
+   "arasaac": 2490,
+   "vive_en": [
+    "árbol",
+    "casa"
+   ],
+   "cubierto_de": [
+    "plumas"
+   ],
+   "patas": 2,
+   "tamano": [
+    "pequeño"
+   ],
+   "come": [
+    "semillas",
+    "insectos"
+   ],
+   "sonido": "pío pío",
+   "rasgo": [
+    "nido",
+    "Hace su nido en los árboles"
+   ]
+  },
+  "vaca": {
+   "nombre": "vaca",
+   "emoji": "🐮",
+   "categoria": "animal",
+   "arasaac": 2609,
+   "vive_en": [
+    "granja"
+   ],
+   "cubierto_de": [
+    "pelo"
+   ],
+   "patas": 4,
+   "tamano": [
+    "grande"
+   ],
+   "come": [
+    "hierba"
+   ],
+   "sonido": "muu",
+   "rasgo": [
+    "leche",
+    "Tiene manchas y nos da leche"
+   ]
+  },
+  "caballo": {
+   "nombre": "caballo",
+   "emoji": "🐴",
+   "categoria": "animal",
+   "arasaac": 2294,
+   "vive_en": [
+    "granja"
+   ],
+   "cubierto_de": [
+    "pelo"
+   ],
+   "patas": 4,
+   "tamano": [
+    "grande"
+   ],
+   "come": [
+    "hierba"
+   ],
+   "sonido": "hiiii",
+   "rasgo": [
+    "montar",
+    "Lo podemos montar"
+   ]
+  },
+  "cerdo": {
+   "nombre": "cerdo",
+   "emoji": "🐷",
+   "categoria": "animal",
+   "arasaac": 2327,
+   "vive_en": [
+    "granja"
+   ],
+   "cubierto_de": [
+    "piel",
+    "pelo"
+   ],
+   "patas": 4,
+   "tamano": "*",
+   "come": "*",
+   "sonido": "oinc oinc",
+   "rasgo": [
+    "barro",
+    "Le gusta el barro"
+   ]
+  },
+  "oveja": {
+   "nombre": "oveja",
+   "emoji": "🐑",
+   "categoria": "animal",
+   "arasaac": 2489,
+   "vive_en": [
+    "granja"
+   ],
+   "cubierto_de": [
+    "lana",
+    "pelo"
+   ],
+   "patas": 4,
+   "tamano": "*",
+   "come": [
+    "hierba"
+   ],
+   "sonido": "beee",
+   "rasgo": [
+    "jersey",
+    "Con su lana hacemos chompas"
+   ]
+  },
+  "gallina": {
+   "nombre": "gallina",
+   "emoji": "🐔",
+   "categoria": "animal",
+   "arasaac": 2403,
+   "vive_en": [
+    "granja"
+   ],
+   "cubierto_de": [
+    "plumas"
+   ],
+   "patas": 2,
+   "tamano": [
+    "pequeño"
+   ],
+   "come": [
+    "semillas"
+   ],
+   "sonido": "co co co",
+   "rasgo": [
+    "pollito",
+    "Es la mamá de los pollitos"
+   ]
+  },
+  "pato": {
+   "nombre": "pato",
+   "emoji": "🦆",
+   "categoria": "animal",
+   "arasaac": 28477,
+   "vive_en": [
+    "granja",
+    "agua"
+   ],
+   "cubierto_de": [
+    "plumas"
+   ],
+   "patas": 2,
+   "tamano": [
+    "pequeño"
+   ],
+   "come": "*",
+   "sonido": "cuac cuac",
+   "rasgo": [
+    "pico",
+    "Tiene el pico ancho y nada en la laguna"
+   ]
+  },
+  "pez": {
+   "nombre": "pez",
+   "emoji": "🐟",
+   "categoria": "animal",
+   "arasaac": 2520,
+   "vive_en": [
+    "agua"
+   ],
+   "cubierto_de": [
+    "escamas"
+   ],
+   "patas": 0,
+   "tamano": [
+    "pequeño"
+   ],
+   "come": "*",
+   "sonido": null,
+   "rasgo": [
+    "aleta",
+    "Tiene aletas para nadar"
+   ]
+  },
+  "rana": {
+   "nombre": "rana",
+   "emoji": "🐸",
+   "categoria": "animal",
+   "arasaac": 2543,
+   "vive_en": [
+    "agua"
+   ],
+   "cubierto_de": [
+    "piel"
+   ],
+   "patas": 4,
+   "tamano": [
+    "pequeño"
+   ],
+   "come": [
+    "insectos"
+   ],
+   "sonido": "croac",
+   "rasgo": [
+    "lengua",
+    "Atrapa insectos con su lengua"
+   ]
+  },
+  "cuchara": {
+   "nombre": "cuchara",
+   "emoji": "🥄",
+   "categoria": "objeto",
+   "arasaac": 2362,
+   "esta_en": [
+    "cocina"
+   ],
+   "uso": [
+    "comer"
+   ],
+   "tamano": [
+    "pequeño"
+   ],
+   "forma": [
+    "alargada"
+   ],
+   "patas": 0,
+   "sirve_para": [
+    "sopa",
+    "Sirve para tomar sopa"
+   ]
+  },
+  "plato": {
+   "nombre": "plato",
+   "emoji": "🍽️",
+   "categoria": "objeto",
+   "arasaac": 2532,
+   "esta_en": [
+    "cocina"
+   ],
+   "uso": [
+    "comer"
+   ],
+   "tamano": "*",
+   "forma": [
+    "redonda"
+   ],
+   "patas": 0,
+   "sirve_para": [
+    "comida",
+    "Ahí servimos la comida"
+   ]
+  },
+  "vaso": {
+   "nombre": "vaso",
+   "emoji": "🥛",
+   "categoria": "objeto",
+   "arasaac": 4768,
+   "esta_en": [
+    "cocina"
+   ],
+   "uso": [
+    "beber"
+   ],
+   "tamano": [
+    "pequeño"
+   ],
+   "forma": "*",
+   "patas": 0,
+   "sirve_para": [
+    "agua",
+    "Lo llenamos de agua para tomar"
+   ]
+  },
+  "silla": {
+   "nombre": "silla",
+   "emoji": "🪑",
+   "categoria": "objeto",
+   "arasaac": 3155,
+   "esta_en": "*",
+   "uso": [
+    "descansar"
+   ],
+   "tamano": "*",
+   "forma": "*",
+   "patas": 4,
+   "sirve_para": [
+    "sentarse",
+    "Sirve para sentarnos"
+   ]
+  },
+  "cama": {
+   "nombre": "cama",
+   "emoji": "🛏️",
+   "categoria": "objeto",
+   "arasaac": 2304,
+   "esta_en": [
+    "dormitorio"
+   ],
+   "uso": [
+    "descansar"
+   ],
+   "tamano": [
+    "grande"
+   ],
+   "forma": [
+    "rectangular"
+   ],
+   "patas": 4,
+   "sirve_para": [
+    "dormir",
+    "Sirve para dormir"
+   ]
+  },
+  "zapato": {
+   "nombre": "zapato",
+   "emoji": "👟",
+   "categoria": "objeto",
+   "arasaac": 32923,
+   "esta_en": "*",
+   "uso": [
+    "vestir"
+   ],
+   "tamano": "*",
+   "forma": "*",
+   "patas": 0,
+   "sirve_para": [
+    "pie",
+    "Nos lo ponemos en los pies"
+   ]
+  },
+  "cepillo": {
+   "nombre": "cepillo de dientes",
+   "emoji": "🪥",
+   "categoria": "objeto",
+   "arasaac": 2694,
+   "esta_en": [
+    "baño"
+   ],
+   "uso": [
+    "asearse"
+   ],
+   "tamano": [
+    "pequeño"
+   ],
+   "forma": [
+    "alargada"
+   ],
+   "patas": 0,
+   "sirve_para": [
+    "dientes",
+    "Sirve para lavarnos los dientes"
+   ]
+  },
+  "jabon": {
+   "nombre": "jabón",
+   "emoji": "🧼",
+   "categoria": "objeto",
+   "arasaac": 2964,
+   "esta_en": [
+    "baño",
+    "cocina"
+   ],
+   "uso": [
+    "asearse"
+   ],
+   "tamano": [
+    "pequeño"
+   ],
+   "forma": "*",
+   "patas": 0,
+   "sirve_para": [
+    "manos",
+    "Sirve para lavarnos las manos"
+   ]
+  },
+  "lapiz": {
+   "nombre": "lápiz",
+   "emoji": "✏️",
+   "categoria": "objeto",
+   "arasaac": 2440,
+   "esta_en": [
+    "escuela"
+   ],
+   "uso": [
+    "estudiar"
+   ],
+   "tamano": [
+    "pequeño"
+   ],
+   "forma": [
+    "alargada"
+   ],
+   "patas": 0,
+   "sirve_para": [
+    "escribir",
+    "Sirve para escribir y dibujar"
+   ]
+  },
+  "libro": {
+   "nombre": "libro",
+   "emoji": "📕",
+   "categoria": "objeto",
+   "arasaac": 2450,
+   "esta_en": [
+    "escuela",
+    "dormitorio"
+   ],
+   "uso": [
+    "estudiar"
+   ],
+   "tamano": "*",
+   "forma": [
+    "rectangular"
+   ],
+   "patas": 0,
+   "sirve_para": [
+    "leer",
+    "Sirve para leer cuentos"
+   ]
+  },
+  "mochila": {
+   "nombre": "mochila",
+   "emoji": "🎒",
+   "categoria": "objeto",
+   "arasaac": 2475,
+   "esta_en": [
+    "escuela"
+   ],
+   "uso": [
+    "llevar"
+   ],
+   "tamano": "*",
+   "forma": "*",
+   "patas": 0,
+   "sirve_para": [
+    "espalda",
+    "La cargamos en la espalda"
+   ]
+  },
+  "pelota": {
+   "nombre": "pelota",
+   "emoji": "⚽",
+   "categoria": "objeto",
+   "arasaac": 3241,
+   "esta_en": [
+    "parque",
+    "escuela"
+   ],
+   "uso": [
+    "jugar"
+   ],
+   "tamano": "*",
+   "forma": [
+    "redonda"
+   ],
+   "patas": 0,
+   "sirve_para": [
+    "patear",
+    "La pateamos en el partido de fútbol"
+   ]
+  }
+ },
+ "apoyo": {
+  "ser": {
+   "arasaac": 5581,
+   "emoji": "🟰",
+   "etiqueta": "SER"
+  },
+  "vivir": {
+   "arasaac": 7302,
+   "emoji": "🏡",
+   "etiqueta": "VIVIR"
+  },
+  "estar": {
+   "arasaac": 5466,
+   "emoji": "📍",
+   "etiqueta": "ESTAR"
+  },
+  "tener": {
+   "arasaac": 7271,
+   "emoji": "✋",
+   "etiqueta": "TENER"
+  },
+  "no": {
+   "arasaac": 5526,
+   "emoji": "🚫",
+   "etiqueta": "NO"
+  },
+  "comer": {
+   "arasaac": 2349,
+   "emoji": "🍴",
+   "etiqueta": "COMER"
+  },
+  "beber": {
+   "arasaac": 2276,
+   "emoji": "🚰",
+   "etiqueta": "BEBER"
+  },
+  "oír": {
+   "arasaac": 28659,
+   "emoji": "👂",
+   "etiqueta": "OÍR"
+  },
+  "sonido": {
+   "arasaac": 27073,
+   "emoji": "🔊",
+   "etiqueta": "SONIDO"
+  },
+  "pata": {
+   "arasaac": 16833,
+   "emoji": "🐾",
+   "etiqueta": "PATA"
+  },
+  "uno": {
+   "arasaac": 4889,
+   "emoji": "1️⃣",
+   "etiqueta": "UNO"
+  },
+  "dos": {
+   "arasaac": 4890,
+   "emoji": "2️⃣",
+   "etiqueta": "DOS"
+  },
+  "cuatro": {
+   "arasaac": 4892,
+   "emoji": "4️⃣",
+   "etiqueta": "CUATRO"
+  },
+  "animal": {
+   "arasaac": 6901,
+   "emoji": "🐾",
+   "etiqueta": "ANIMAL"
+  },
+  "objeto": {
+   "arasaac": 11318,
+   "emoji": "📦",
+   "etiqueta": "OBJETO"
+  },
+  "casa": {
+   "arasaac": 2317,
+   "emoji": "🏠",
+   "etiqueta": "CASA"
+  },
+  "granja": {
+   "arasaac": 32482,
+   "emoji": "🚜",
+   "etiqueta": "GRANJA"
+  },
+  "lago": {
+   "arasaac": 6022,
+   "emoji": "🏞️",
+   "etiqueta": "AGUA"
+  },
+  "agua": {
+   "arasaac": 2248,
+   "emoji": "💧",
+   "etiqueta": "AGUA"
+  },
+  "árbol": {
+   "arasaac": 2256,
+   "emoji": "🌳",
+   "etiqueta": "ÁRBOL"
+  },
+  "cocina": {
+   "arasaac": 33070,
+   "emoji": "🍳",
+   "etiqueta": "COCINA"
+  },
+  "baño": {
+   "arasaac": 15905,
+   "emoji": "🚿",
+   "etiqueta": "BAÑO"
+  },
+  "dormitorio": {
+   "arasaac": 5988,
+   "emoji": "🛌",
+   "etiqueta": "DORMITORIO"
+  },
+  "escuela": {
+   "arasaac": 32446,
+   "emoji": "🏫",
+   "etiqueta": "ESCUELA"
+  },
+  "parque": {
+   "arasaac": 2859,
+   "emoji": "🌳",
+   "etiqueta": "PARQUE"
+  },
+  "pelo": {
+   "arasaac": 24256,
+   "emoji": "🦱",
+   "etiqueta": "PELO"
+  },
+  "plumas": {
+   "arasaac": 7208,
+   "emoji": "🪶",
+   "etiqueta": "PLUMAS"
+  },
+  "escamas": {
+   "arasaac": 7085,
+   "emoji": "🐟",
+   "etiqueta": "ESCAMAS"
+  },
+  "lana": {
+   "arasaac": 2948,
+   "emoji": "🧶",
+   "etiqueta": "LANA"
+  },
+  "piel": {
+   "arasaac": 2840,
+   "emoji": "🖐️",
+   "etiqueta": "PIEL"
+  },
+  "grande": {
+   "arasaac": 4658,
+   "emoji": "⬆️",
+   "etiqueta": "GRANDE"
+  },
+  "pequeño": {
+   "arasaac": 4716,
+   "emoji": "⬇️",
+   "etiqueta": "PEQUEÑO"
+  },
+  "carne": {
+   "arasaac": 2316,
+   "emoji": "🍖",
+   "etiqueta": "CARNE"
+  },
+  "hierba": {
+   "arasaac": 3113,
+   "emoji": "🌿",
+   "etiqueta": "HIERBA"
+  },
+  "semillas": {
+   "arasaac": 26447,
+   "emoji": "🌾",
+   "etiqueta": "SEMILLAS"
+  },
+  "insectos": {
+   "arasaac": 7134,
+   "emoji": "🐛",
+   "etiqueta": "INSECTOS"
+  },
+  "descansar": {
+   "arasaac": 3299,
+   "emoji": "🛋️",
+   "etiqueta": "DESCANSAR"
+  },
+  "vestirse": {
+   "arasaac": 6627,
+   "emoji": "👕",
+   "etiqueta": "VESTIRSE"
+  },
+  "lavar": {
+   "arasaac": 8977,
+   "emoji": "🫧",
+   "etiqueta": "LAVAR"
+  },
+  "estudiar": {
+   "arasaac": 2387,
+   "emoji": "📚",
+   "etiqueta": "ESTUDIAR"
+  },
+  "llevar": {
+   "arasaac": 6139,
+   "emoji": "📦",
+   "etiqueta": "LLEVAR"
+  },
+  "jugar": {
+   "arasaac": 2439,
+   "emoji": "🎮",
+   "etiqueta": "JUGAR"
+  },
+  "redondo": {
+   "arasaac": 4603,
+   "emoji": "⚪",
+   "etiqueta": "REDONDO"
+  },
+  "largo": {
+   "arasaac": 4675,
+   "emoji": "📏",
+   "etiqueta": "ALARGADO"
+  },
+  "rectángulo": {
+   "arasaac": 4731,
+   "emoji": "▭",
+   "etiqueta": "RECTÁNGULO"
+  },
+  "hueso": {
+   "arasaac": 6528,
+   "emoji": "🦴",
+   "etiqueta": "HUESO"
+  },
+  "ratón": {
+   "arasaac": 2546,
+   "emoji": "🐭",
+   "etiqueta": "RATÓN"
+  },
+  "oreja": {
+   "arasaac": 2871,
+   "emoji": "👂",
+   "etiqueta": "OREJA"
+  },
+  "nido": {
+   "arasaac": 7173,
+   "emoji": "🪺",
+   "etiqueta": "NIDO"
+  },
+  "leche": {
+   "arasaac": 2445,
+   "emoji": "🥛",
+   "etiqueta": "LECHE"
+  },
+  "montar": {
+   "arasaac": 6643,
+   "emoji": "🏇",
+   "etiqueta": "MONTAR"
+  },
+  "barro": {
+   "arasaac": 34118,
+   "emoji": "🟤",
+   "etiqueta": "BARRO"
+  },
+  "jersey": {
+   "arasaac": 2436,
+   "emoji": "🧥",
+   "etiqueta": "CHOMPA"
+  },
+  "pollito": {
+   "arasaac": 2533,
+   "emoji": "🐣",
+   "etiqueta": "POLLITO"
+  },
+  "pico": {
+   "arasaac": 5538,
+   "emoji": "🔺",
+   "etiqueta": "PICO"
+  },
+  "aleta": {
+   "arasaac": 6895,
+   "emoji": "🌊",
+   "etiqueta": "ALETA"
+  },
+  "lengua": {
+   "arasaac": 2944,
+   "emoji": "👅",
+   "etiqueta": "LENGUA"
+  },
+  "sopa": {
+   "arasaac": 2573,
+   "emoji": "🍲",
+   "etiqueta": "SOPA"
+  },
+  "comida": {
+   "arasaac": 4610,
+   "emoji": "🍲",
+   "etiqueta": "COMIDA"
+  },
+  "sentarse": {
+   "arasaac": 6611,
+   "emoji": "🪑",
+   "etiqueta": "SENTARSE"
+  },
+  "dormir": {
+   "arasaac": 2369,
+   "emoji": "😴",
+   "etiqueta": "DORMIR"
+  },
+  "pie": {
+   "arasaac": 2841,
+   "emoji": "🦶",
+   "etiqueta": "PIE"
+  },
+  "dientes": {
+   "arasaac": 2737,
+   "emoji": "🦷",
+   "etiqueta": "DIENTES"
+  },
+  "manos": {
+   "arasaac": 9830,
+   "emoji": "🙌",
+   "etiqueta": "MANOS"
+  },
+  "escribir": {
+   "arasaac": 2380,
+   "emoji": "✍️",
+   "etiqueta": "ESCRIBIR"
+  },
+  "leer": {
+   "arasaac": 28643,
+   "emoji": "📖",
+   "etiqueta": "LEER"
+  },
+  "espalda": {
+   "arasaac": 2748,
+   "emoji": "🧍",
+   "etiqueta": "ESPALDA"
+  },
+  "patear": {
+   "arasaac": 6977,
+   "emoji": "🦵",
+   "etiqueta": "PATEAR"
+  },
+  "adivinar": {
+   "arasaac": 24829,
+   "emoji": "🤔",
+   "etiqueta": "ADIVINAR"
+  },
+  "¿qué?": {
+   "arasaac": 22620,
+   "emoji": "❓",
+   "etiqueta": "¿QUÉ?"
+  },
+  "muy bien": {
+   "arasaac": 11599,
+   "emoji": "👏",
+   "etiqueta": "MUY BIEN"
+  },
+  "elegir": {
+   "arasaac": 30510,
+   "emoji": "👉",
+   "etiqueta": "ELEGIR"
+  },
+  "mirar": {
+   "arasaac": 2474,
+   "emoji": "👀",
+   "etiqueta": "MIRAR"
+  },
+  "hola": {
+   "arasaac": 6009,
+   "emoji": "👋",
+   "etiqueta": "HOLA"
+  },
+  "escuchar": {
+   "arasaac": 2381,
+   "emoji": "👂",
+   "etiqueta": "ESCUCHAR"
+  },
+  "tocar": {
+   "arasaac": 6612,
+   "emoji": "👆",
+   "etiqueta": "TOCAR"
+  }
+ }
+}

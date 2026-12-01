@@ -1,0 +1,17 @@
+{
+  "name": "PictoAdivina",
+  "short_name": "PictoAdivina",
+  "description": "Adivinanzas con pictogramas guiadas por Yachi el búho.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#8fd6f6",
+  "theme_color": "#8fd6f6",
+  "icons": [
+    { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "iconos/icono-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
