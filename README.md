@@ -52,9 +52,9 @@ Después de la primera carga el juego queda guardado en el navegador (service wo
 ## Qué gana el estudiante
 
 - Se juega por **aventuras** de 3, 5 u 8 adivinanzas en un mapa (5 por defecto; el educador lo cambia). Hay tres **niveles**, cada uno con su terreno: valle (4 dibujos), selva (6) y nevado (8). El director decide el nivel al empezar cada aventura y abre el siguiente cuando el estudiante juega muy bien.
-- Cada acierto da una **figurita**: de oro al primer intento, de plata si acierta por sí mismo después de algún error y de bronce si necesitó «quedan dos» o «te lo muestro». Nadie se queda sin figurita y nunca hay pantalla de derrota.
+- Cada acierto da una **figurita**: de oro al primer intento, de plata si acierta por sí mismo después de algún error y de bronce si necesitó «quedan dos» o «te lo muestro». Nadie se queda sin figurita y nunca hay pantalla de derrota. Cada acierto se celebra una sola vez: la voz confirma la respuesta y una tarjeta muestra la figurita ganada.
 - Cada nivel tiene su **medalla** de bronce, plata u oro, que sale de su mejor aventura: oro si todas las figuritas fueron de oro y plata si ninguna fue de bronce. Con el botón «Niveles» del mapa se ve la medalla de cada nivel y se puede volver a jugar uno abierto para mejorarla.
-- El **álbum** tiene 24 figuritas y 8 medallas; cada medalla le da una prenda a Yachi (chullo, moño, bufanda, lentes, sombrero de explorador, birrete, corona y capa de rey). Al ganarla aparece un aviso con un botón que lleva a Mi álbum, en Ropa de Yachi, para ponérsela; nunca se la pone sola. Al completar el álbum hay un diploma para imprimir.
+- El **álbum** tiene 24 figuritas y 8 medallas; cada medalla le da una prenda a Yachi (chullo, moño, bufanda, lentes, sombrero de explorador, birrete, corona y capa de rey). Al ganarla, la misma tarjeta de la figurita lo avisa con un botón que lleva a Mi álbum, en Ropa de Yachi, para ponérsela; nunca se la pone sola. Al completar el álbum hay un diploma para imprimir.
 - **Mejorar figuritas** arma una aventura corta con las de plata y bronce para intentar que sean de oro. Esas aventuras de repaso, y las de un nivel elegido a mano, no mueven la escalera del director.
 
 ## Qué hace la IA

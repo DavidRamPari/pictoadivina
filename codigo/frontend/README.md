@@ -19,7 +19,7 @@ Página estática sin paso de compilación. Al abrirse carga Pyodide desde `vend
 | `js/audio.js` | Voz y efectos de sonido. La voz es la síntesis en español del dispositivo (Web Speech API): se ordenan las voces por naturalidad (primero las «Natural» u «Online» de Edge y las de Google, luego por país) y el educador puede elegir otra; cada frase avisa cuándo empieza, cada palabra y cuándo termina, para que las animaciones no se crucen con la voz |
 | `js/estado.js` | Cambio de pantalla, progreso del estudiante y ropa de Yachi |
 | `js/ui.js` | Piezas comunes: pictograma, figurita, confeti, avisos y ventanas |
-| `js/mundo.js` | Inicio (despertar a Yachi, saludo, consejos y reacciones al tocarlo), «¿Quién juega?», mapa con niveles y su medalla, premio, aviso de medalla y ropa nueva, fin de la aventura, álbum, ropa de Yachi y diploma |
+| `js/mundo.js` | Inicio (despertar a Yachi, saludo, consejos y reacciones al tocarlo), «¿Quién juega?», mapa con niveles y su medalla, premio (figurita, medalla y ropa nueva en una sola tarjeta), fin de la aventura, álbum, ropa de Yachi y diploma |
 | `js/juego.js` | Pantalla de la adivinanza |
 | `js/ia.js` | Panel «Así decide la IA» y gráficos de valores Q |
 | `js/docente.js` | Zona del educador: estudiantes, «Cómo va» (con el detalle técnico plegado), ajustes y «Cómo decide la IA» |
