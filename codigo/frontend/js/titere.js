@@ -334,6 +334,56 @@ export const ACCIONES = {
     },
     eventos: [[0.03, "parpadeo"]],
   }),
+  guino: () => ({
+    dur: 1.25, grupo: "cuerpo",
+    fija: {
+      parpadoD: [[0, 0, "ent"], [0.14, 1], [0.66, 1, "sal"], [0.82, 0], [1.25, 0]],
+    },
+    suma: {
+      cabeza: [[0, 0], [0.18, 7], [0.78, 7], [1.12, 0]],
+      inclina: [[0, 0], [0.18, 2.5], [0.78, 2.5], [1.12, 0]],
+      mejillas: [[0, 0], [0.14, 0.9], [0.9, 0.9], [1.25, 0]],
+      inferior: [[0, 0], [0.14, 0.25], [0.9, 0.25], [1.25, 0]],
+      alaD: [[0, 0, "sal"], [0.16, 34], [0.4, 26], [0.62, 34], [0.98, 0]],
+      y: [[0, 0, "sube"], [0.1, -4, "cae"], [0.24, 0]],
+    },
+  }),
+  risa: () => ({
+    dur: 1.35, grupo: "cuerpo",
+    suma: {
+      y: osc(0, 1.12, 0.17, -5, 0),
+      estira: osc(0, 1.12, 0.17, 0.05, -0.03),
+      inclina: osc(0, 1.25, 0.34, 3.5, -3.5),
+      boca: osc(0.04, 1.12, 0.17, 0.55, 0.15),
+      mejillas: [[0, 0], [0.1, 1], [1.05, 1], [1.35, 0]],
+      alaI: [[0, 0, "sal"], [0.12, 20], [1.02, 14], [1.32, 0]],
+      alaD: [[0, 0, "sal"], [0.12, 20], [1.02, 14], [1.32, 0]],
+    },
+    eventos: [[0, "ojos", "feliz"], [1.2, "ojos", "normal"]],
+  }),
+  baile: () => {
+    const P = 0.42;
+    const n = 4;
+    const y = [[0, 0, "sube"]];
+    const inclina = [[0, 0]];
+    const cabeza = [[0, 0]];
+    const alas = [[0, 0]];
+    for (let i = 0; i < n; i++) {
+      const s = i % 2 ? -1 : 1;
+      y.push([i * P + P / 2, -14, "cae"], [(i + 1) * P, 0, "sube"]);
+      inclina.push([i * P + P / 2, 7 * s], [(i + 1) * P, 0]);
+      cabeza.push([i * P + P / 2, -6 * s], [(i + 1) * P, 0]);
+      alas.push([i * P + P / 2, 40], [(i + 1) * P, 10]);
+    }
+    const fin = n * P;
+    y.push([fin + 0.15, 0]);
+    alas.push([fin + 0.2, 0]);
+    return {
+      dur: fin + 0.3, grupo: "cuerpo",
+      suma: { y, inclina, cabeza, alaI: alas, alaD: alas.map(([t, v]) => [t + 0.05, v]), cola: osc(0, fin, P, 9, -9) },
+      eventos: [[0, "ojos", "feliz"], [fin + 0.1, "ojos", "normal"]],
+    };
+  },
 };
 
 const OCIO = {

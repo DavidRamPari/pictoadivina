@@ -51,10 +51,11 @@ Después de la primera carga el juego queda guardado en el navegador (service wo
 
 ## Qué gana el estudiante
 
-- Se juega por **aventuras** de 3, 5 u 8 adivinanzas en un mapa (5 por defecto; el educador lo cambia). El nivel se decide al empezar cada aventura y cada nivel tiene su terreno: valle (4 dibujos), selva (6) y nevado (8).
+- Se juega por **aventuras** de 3, 5 u 8 adivinanzas en un mapa (5 por defecto; el educador lo cambia). Hay tres **niveles**, cada uno con su terreno: valle (4 dibujos), selva (6) y nevado (8). El director decide el nivel al empezar cada aventura y abre el siguiente cuando el estudiante juega muy bien.
 - Cada acierto da una **figurita**: de oro al primer intento, de plata si acierta por sí mismo después de algún error y de bronce si necesitó «quedan dos» o «te lo muestro». Nadie se queda sin figurita y nunca hay pantalla de derrota.
-- El **álbum** tiene 24 figuritas y 8 medallas; cada medalla le da una prenda a Yachi (chullo, moño, bufanda, lentes, sombrero de explorador, birrete, corona y capa de rey). Al completarlo hay un diploma para imprimir.
-- Se puede **volver a un lugar ya abierto** y usar **Mejorar figuritas** para intentar que las de plata y bronce sean de oro. Esas aventuras de repaso no cambian el nivel.
+- Cada nivel tiene su **medalla** de bronce, plata u oro, que sale de su mejor aventura: oro si todas las figuritas fueron de oro y plata si ninguna fue de bronce. Con el botón «Niveles» del mapa se ve la medalla de cada nivel y se puede volver a jugar uno abierto para mejorarla.
+- El **álbum** tiene 24 figuritas y 8 medallas; cada medalla le da una prenda a Yachi (chullo, moño, bufanda, lentes, sombrero de explorador, birrete, corona y capa de rey). Al ganarla aparece un aviso con un botón que lleva a Mi álbum, en Ropa de Yachi, para ponérsela; nunca se la pone sola. Al completar el álbum hay un diploma para imprimir.
+- **Mejorar figuritas** arma una aventura corta con las de plata y bronce para intentar que sean de oro. Esas aventuras de repaso, y las de un nivel elegido a mano, no mueven la escalera del director.
 
 ## Qué hace la IA
 
@@ -63,11 +64,11 @@ Después de la primera carga el juego queda guardado en el navegador (service wo
 3. **Modelo principal (Q-learning):** decide qué ayuda dar (repetir, pista, pista fuerte, quedan dos o te lo muestro) según el perfil del jugador, cuántos errores lleva, la última ayuda y cómo se equivocó.
 4. **Estimador de perfil:** un clasificador bayesiano estima si el estudiante necesita más o menos apoyo a partir de sus últimas 12 partidas.
 
-Durante el juego, el botón del cerebro abre el panel «Así decide la IA». La zona del educador (botón del birrete, se entra manteniendo presionado) tiene los estudiantes, la pestaña «Cómo va», los ajustes y la sección técnica «Cómo decide la IA». «Cómo va» resume a cada estudiante en palabras simples y con pictogramas: qué palabras ya reconoce, cuáles practicar, qué le ayuda e ideas para la próxima sesión. El botón «Descargar informe» baja ese resumen en un PDF de una página para el educador o la familia. Los gráficos y datos de la IA quedan en un «Detalle técnico» plegado.
+El panel «Así decide la IA», que muestra las decisiones del agente durante la adivinanza, viene apagado para que el estudiante no lo vea; se activa para demostraciones en la zona del educador, en «Cómo decide la IA». La zona del educador (botón del birrete, se entra manteniendo presionado) tiene los estudiantes, la pestaña «Cómo va», los ajustes y la sección técnica «Cómo decide la IA». «Cómo va» resume a cada estudiante en palabras simples y con pictogramas: qué palabras ya reconoce, cuáles practicar, qué le ayuda e ideas para la próxima sesión. El botón «Descargar informe» baja ese resumen en un PDF de una página para el educador o la familia. Los gráficos y datos de la IA quedan en un «Detalle técnico» plegado.
 
 ## Accesibilidad
 
-Pictogramas grandes con su palabra, alto contraste con borde negro, un solo botón principal por pantalla, voz en cada mensaje con botón para repetirla, pistas que quedan a la vista y error sin castigo. El **modo narrador** (activado por defecto) hace que la voz cuente lo que pasa mientras Yachi responde con gestos; si se apaga en Ajustes, Yachi habla con el pico sincronizado. La opción de animaciones suaves quita el confeti y los movimientos repetidos. Se juega con toques o con las teclas 1 a 8, en laptop, tablet o celular.
+Pictogramas grandes con su palabra, alto contraste con borde negro, un solo botón principal por pantalla, voz en cada mensaje con botón para repetirla, pistas que quedan a la vista y error sin castigo. El **modo narrador** (activado por defecto) hace que la voz cuente lo que pasa en un recuadro de narrador, debajo de Yachi, mientras él responde con gestos; si se apaga en Ajustes, Yachi habla con globos y el pico sincronizado. La voz es la del dispositivo: el juego elige la más natural (en Microsoft Edge, las voces «Natural») y en Ajustes se puede escoger otra. Yachi también reacciona cuando lo tocan: guiña, se ríe, baila, saluda o salta según dónde lo toquen. La opción de animaciones suaves quita el confeti y los movimientos repetidos. Se juega con toques o con las teclas 1 a 8, en laptop, tablet o celular.
 
 ## Dónde se guardan los datos
 

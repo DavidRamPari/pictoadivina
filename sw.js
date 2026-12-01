@@ -1,4 +1,4 @@
-const VERSION = "pictoadivina-v15";
+const VERSION = "pictoadivina-v16";
 const INMUTABLE = /\/(vendor|datos\/pictogramas)\//;
 const F = "codigo/frontend/";
 const PY = "codigo/backend/pictoadivina/";

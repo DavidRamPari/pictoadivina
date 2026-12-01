@@ -3,7 +3,7 @@ import { NOMBRES_AVATAR } from "./arte.js";
 const CLAVE = "pictoadivina.v2";
 const CLAVE_V1 = "pictoadivina.historial.v1";
 const CLAVE_V1_ACTIVO = "pictoadivina.estudiante";
-export const AJUSTES_BASE = { voz: true, narrador: true, sonido: true, suave: false, estaciones: 5, politica: "q_learning", perfil: "auto", nivel: "auto", botonIA: true };
+export const AJUSTES_BASE = { voz: true, narrador: true, sonido: true, suave: false, estaciones: 5, politica: "q_learning", perfil: "auto", nivel: "auto", botonIA: false, vozNombre: "" };
 
 function leer(clave) {
   try {
@@ -32,7 +32,7 @@ function nuevoId() {
 
 function estudianteNuevo(apodo, avatar, historial) {
   return { id: nuevoId(), apodo, avatar, creado: new Date().toISOString(), historial: historial || [], ropa: normalizarRopa(),
-    tutorial: false, aventura: null };
+    ropaNueva: [], tutorial: false, aventura: null };
 }
 
 function migrarV1(bd) {
@@ -54,9 +54,14 @@ function normalizar(bd) {
     migrarV1(bd);
   }
   bd.ajustes = Object.assign({}, AJUSTES_BASE, bd.ajustes || {});
+  if (!bd.ajustes.migrado16) {
+    bd.ajustes.botonIA = false;
+    bd.ajustes.migrado16 = true;
+  }
   Object.values(bd.estudiantes).forEach((e) => {
     e.historial = Array.isArray(e.historial) ? e.historial : [];
     e.ropa = normalizarRopa(e.ropa);
+    e.ropaNueva = Array.isArray(e.ropaNueva) ? e.ropaNueva.filter((id) => RANURA[id]) : [];
     e.avatar = NOMBRES_AVATAR.includes(e.avatar) ? e.avatar : "sol";
   });
   if (!Object.keys(bd.estudiantes).length) {

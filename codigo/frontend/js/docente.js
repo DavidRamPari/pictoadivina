@@ -466,7 +466,8 @@ function tabAgente(main) {
   const c1 = tarjeta("Configuración del agente", "Se aplica desde la siguiente adivinanza. El nivel y el largo de las aventuras están en Ajustes.");
   c1.append(
     grupo("Agente de ayudas", [["q_learning", "Q-learning"], ["escalera_id3", "Escalera ID3 (baseline)"], ["aleatoria", "Al azar"]], a.politica, (v) => datos.cambiarAjuste("politica", v)),
-    grupo("Perfil del estudiante", [["auto", "Automático"], ["bajo", "Bajo"], ["medio", "Medio"], ["alto", "Alto"]], a.perfil, (v) => datos.cambiarAjuste("perfil", v)));
+    grupo("Perfil del estudiante", [["auto", "Automático"], ["bajo", "Bajo"], ["medio", "Medio"], ["alto", "Alto"]], a.perfil, (v) => datos.cambiarAjuste("perfil", v)),
+    interruptor("Panel «Así decide la IA» en la adivinanza", "Pone un botón del cerebro en la pantalla del juego con las decisiones del agente. Es para demostraciones: déjalo apagado cuando juegan los estudiantes.", "botonIA"));
   rejilla.appendChild(c1);
 
   const c2 = tarjeta("Juego libre", "Para practicar una palabra o mostrar cómo decide el agente. La partida se guarda en el historial de " + datos.activo().apodo + ".");
@@ -603,6 +604,40 @@ function interruptor(etiqueta, detalle, clave, alCambiar) {
   return f;
 }
 
+let llenarVoces = null;
+
+function selectorVoz() {
+  const g = html(`<div class="d-grupo d-voz"><span class="d-lab">Voz del narrador</span><select aria-label="Voz del narrador"></select>
+    <p class="d-nota">Son las voces en español de este equipo. Las que dicen «Natural» u «Online» (en Microsoft Edge) y las de Google suenan más alegres y menos robóticas.</p></div>`);
+  const sel = $("select", g);
+  const llenar = () => {
+    const voces = audio.vocesEspanol();
+    const actual = datos.ajustes().vozNombre;
+    sel.replaceChildren();
+    const auto = el("option", null, "Automática: " + (voces[0] ? voces[0].name : "la del equipo"));
+    auto.value = "";
+    sel.appendChild(auto);
+    voces.forEach((v) => {
+      const o = el("option", null, v.name + " (" + v.lang + ")");
+      o.value = v.name;
+      sel.appendChild(o);
+    });
+    sel.value = voces.some((v) => v.name === actual) ? actual : "";
+  };
+  llenar();
+  if ("speechSynthesis" in window && typeof speechSynthesis.addEventListener === "function") {
+    if (llenarVoces) speechSynthesis.removeEventListener("voiceschanged", llenarVoces);
+    llenarVoces = llenar;
+    speechSynthesis.addEventListener("voiceschanged", llenar);
+  }
+  sel.addEventListener("change", () => {
+    datos.cambiarAjuste("vozNombre", sel.value);
+    audio.elegirVoz();
+    audio.hablar("¡Hola! Así sueno ahora. ¡Vamos a adivinar!");
+  });
+  return g;
+}
+
 function tabAjustes(main) {
   main.appendChild(cabecera("Ajustes"));
   const rejilla = el("div", "d-rejilla");
@@ -615,9 +650,9 @@ function tabAjustes(main) {
   const c1 = tarjeta("Sonido y movimiento");
   c1.append(interruptor("Sonido", "Voz y efectos. También se cambia con el botón del parlante.", "sonido", () => document.dispatchEvent(new Event("pictoadivina:ajustes"))),
     interruptor("Voz", "Lee las adivinanzas y las ayudas con la voz en español del dispositivo.", "voz"),
-    interruptor("Modo narrador", "La voz cuenta lo que pasa y Yachi responde con gestos, sin mover el pico. Si lo apagas, Yachi habla.", "narrador"),
-    interruptor("Animaciones suaves", "Quita el confeti y los movimientos repetidos para estudiantes sensibles a los estímulos.", "suave", () => document.dispatchEvent(new Event("pictoadivina:ajustes"))),
-    interruptor("Botón «Así decide la IA» en el juego", "Muestra el botón del cerebro que abre el panel con las decisiones del agente.", "botonIA"));
+    interruptor("Modo narrador", "La voz cuenta lo que pasa en un recuadro y Yachi responde con gestos, sin mover el pico. Si lo apagas, Yachi habla con globos.", "narrador", () => document.dispatchEvent(new Event("pictoadivina:ajustes"))),
+    interruptor("Animaciones suaves", "Quita el confeti y los movimientos repetidos para estudiantes sensibles a los estímulos.", "suave", () => document.dispatchEvent(new Event("pictoadivina:ajustes"))));
+  c1.appendChild(selectorVoz());
   const prueba = el("div", "d-fila-acc");
   prueba.appendChild(boton("Probar la voz", "sonido", () => audio.hablar("¡Hola! Él es Yachi. ¡Vamos a adivinar!")));
   c1.appendChild(prueba);

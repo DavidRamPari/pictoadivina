@@ -12,6 +12,8 @@ function aplicarAjustes() {
   const a = datos.ajustes();
   const reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.toggle("suave", !!a.suave || reducido);
+  document.documentElement.classList.toggle("narrador", !!a.narrador);
+  audio.elegirVoz();
   document.querySelectorAll(".js-sonido").forEach((b) => {
     b.innerHTML = arte.icono(a.sonido ? "sonido" : "silencio");
     b.setAttribute("aria-label", a.sonido ? "Quitar el sonido" : "Activar el sonido");

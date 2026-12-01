@@ -121,7 +121,36 @@ function siguienteConsejo() {
   return lista[iConsejo++];
 }
 
-function tocarYachi() {
+const REACCIONES = { cabeza: ["guino", "sorpresa", "plumas", "asiente"], panza: ["risa", "toque", "baile", "celebra"], alas: ["saluda", "celebra", "plumas"],
+  patas: ["salto", "baile"] };
+let ultimaReaccion = "";
+let toquesSeguidos = [];
+
+function reaccionYachi(y, ev) {
+  const r = y.getBoundingClientRect();
+  let zona = "panza";
+  if (ev && ev.clientX != null && r.width && r.height) {
+    const fx = (ev.clientX - r.left) / r.width;
+    const fy = (ev.clientY - r.top) / r.height;
+    if (fy < 0.42) zona = "cabeza";
+    else if (fy > 0.86) zona = "patas";
+    else if (fx < 0.24 || fx > 0.76) zona = "alas";
+  }
+  const ahora = performance.now();
+  toquesSeguidos = toquesSeguidos.filter((t) => ahora - t < 2500).concat(ahora);
+  let lista = REACCIONES[zona];
+  if (toquesSeguidos.length >= 5) {
+    toquesSeguidos = [];
+    lista = ["ups"];
+  }
+  const opciones = lista.length > 1 ? lista.filter((x) => x !== ultimaReaccion) : lista;
+  ultimaReaccion = opciones[Math.floor(Math.random() * opciones.length)];
+  const t = titere.de(y);
+  if (t && zona === "panza" && ev && ev.clientX != null) t.mirarA({ x: ev.clientX, y: ev.clientY }, 1.1);
+  return ultimaReaccion;
+}
+
+function tocarYachi(ev) {
   if (!despierto) {
     if (alDespertar) despertar();
     return;
@@ -130,7 +159,7 @@ function tocarYachi() {
   const c = siguienteConsejo();
   if (!c) return;
   audio.sonidos.toque();
-  expresion(y, "reposo toque");
+  expresion(y, "reposo " + reaccionYachi(y, ev));
   clearTimeout(tYachi);
   tYachi = setTimeout(() => {
     if (app.pantalla === "inicio") expresion(y, "mira-der");
@@ -153,6 +182,29 @@ function decirYachi(texto, pictos) {
   return audio.hablar(texto);
 }
 
+function colocarCaja(g, caja, ave, choca) {
+  g.classList.remove("lado", "arriba");
+  const centro = ave.left + ave.width / 2 - caja.left;
+  for (const compacto of [false, true]) {
+    g.classList.toggle("compacto", compacto);
+    for (let ancho = Math.min(440, caja.width - 24); ancho >= 220; ancho -= 20) {
+      g.style.width = ancho + "px";
+      const alto = g.offsetHeight;
+      const izq = Math.max(12, Math.min(caja.width - ancho - 12, centro - ancho / 2));
+      for (const arriba of [ave.bottom - caja.top + 16, ave.top - caja.top - alto - 16]) {
+        if (arriba < 8 || arriba + alto > caja.height - 8) continue;
+        const r = { left: caja.left + izq, right: caja.left + izq + ancho, top: caja.top + arriba, bottom: caja.top + arriba + alto };
+        if (!choca(r)) {
+          g.style.left = izq + "px";
+          g.style.top = arriba + "px";
+          return true;
+        }
+      }
+    }
+  }
+  return false;
+}
+
 function colocarGlobo() {
   const g = $("#inicio-globo");
   if (!g || g.hidden || app.pantalla !== "inicio") return;
@@ -162,6 +214,7 @@ function colocarGlobo() {
   const obstaculos = $$(".inicio-ui .marca, .inicio-ui .lema, #b-jugar, .inicio-sec, .barra-top, #b-despertar, .creditos")
     .filter((n) => n.offsetParent !== null && !n.hidden).map((n) => n.getBoundingClientRect());
   const choca = (r) => obstaculos.some((o) => r.left < o.right + 12 && r.right > o.left - 12 && r.top < o.bottom + 10 && r.bottom > o.top - 10);
+  if (document.documentElement.classList.contains("narrador") && colocarCaja(g, caja, ave, choca)) return;
   const izquierda = Math.max(pico.right, ave.right - ave.width * 0.08) - caja.left + 22;
   const altura = pico.top + pico.height * 0.45 - caja.top;
   const maximo = Math.min(460, caja.width - izquierda - 14);
@@ -352,13 +405,34 @@ function lugaresAbiertos() {
 }
 
 const enCurso = (av) => !!av && av.hechas.length > 0 && av.hechas.length < av.total;
+const MEDALLA_NIVEL = { 3: "oro", 2: "plata", 1: "bronce" };
+
+export function medallasNivel(historial) {
+  const aventuras = new Map();
+  (historial || []).forEach((r) => {
+    if (!r.aventura || r.mejorar) return;
+    const a = aventuras.get(r.aventura) || { nivel: Math.min(3, Math.max(1, Number(r.nivel) || 1)), min: 3, fin: false };
+    a.min = Math.min(a.min, Number(r.estrellas) || 1);
+    if (r.fin_aventura) a.fin = true;
+    aventuras.set(r.aventura, a);
+  });
+  const res = { 1: { mejor: 0, veces: 0 }, 2: { mejor: 0, veces: 0 }, 3: { mejor: 0, veces: 0 } };
+  aventuras.forEach((a) => {
+    if (!a.fin) return;
+    res[a.nivel].veces++;
+    res[a.nivel].mejor = Math.max(res[a.nivel].mejor, a.min);
+  });
+  return res;
+}
+
+const discoMedalla = (n, clase = "") => `<span class="nivel-medalla ${MEDALLA_NIVEL[n]} ${clase}" aria-hidden="true">${arte.icono("estrella")}</span>`;
 
 export function empezarAventura(op = {}) {
   const e = datos.activo();
   if (op.mejorar || !e.aventura || e.aventura.hechas.length >= e.aventura.total) {
     const recomendado = nivelAventura(e);
     e.aventura = { id: "a" + Date.now().toString(36), total: datos.ajustes().estaciones, hechas: [], medallas: ganadas(progreso(true)),
-      nivel: recomendado, recomendado, anterior: nivelAnterior(e.historial), maximo: maximoJugado(e.historial), nuevo: true };
+      nivel: recomendado, recomendado, anterior: nivelAnterior(e.historial), maximo: maximoJugado(e.historial), abiertos: lugaresAbiertos(), nuevo: true };
     if (op.mejorar) Object.assign(e.aventura, { mejorar: true, elegido: true, solo: op.solo, total: Math.min(3, op.solo.length) });
     datos.guardar();
   }
@@ -372,19 +446,27 @@ function elegirLugar() {
   if (!av || av.hechas.length) return;
   audio.sonidos.boton();
   const abiertos = lugaresAbiertos();
-  const t = html(`<div class="tarjeta lugares" role="dialog" aria-modal="true" aria-label="Cambiar de lugar"><h2>¿A dónde vamos?</h2>
-    <p class="lugares-sub">Puedes volver a los lugares que ya abriste. Yachi te recomienda uno.</p><div class="lugares-lista"></div></div>`);
+  const niveles = medallasNivel(e.historial);
+  const t = html(`<div class="tarjeta lugares" role="dialog" aria-modal="true" aria-label="Elegir nivel"><h2>Elige un nivel</h2>
+    <p class="lugares-sub">Cada nivel tiene su medalla: termina una aventura con todas las figuritas de oro y ganas la de oro. Yachi te recomienda uno.</p>
+    <div class="lugares-lista"></div></div>`);
   const lista = $(".lugares-lista", t);
   const m = modal(t);
   [1, 2, 3].forEach((n) => {
     const l = LUGARES[n];
     const abierto = n <= abiertos;
+    const mejor = niveles[n].mejor;
     const b = html(`<button class="lugar-op${n === av.nivel ? " actual" : ""}" ${abierto ? "" : "disabled"} aria-pressed="${n === av.nivel}">
-      <img alt="" src="${escenas.vistaLugar(n)}"><span class="lugar-nombre"></span><small></small></button>`);
-    $(".lugar-nombre", b).textContent = l.nombre;
-    $("small", b).textContent = abierto ? "Nivel " + n + ": " + l.detalle : "Se abre cuando juegues muy bien en " + LUGARES[n - 1].con;
+      <img alt="" src="${escenas.vistaLugar(n)}"><span class="lugar-nivel">Nivel ${n}</span><span class="lugar-nombre"></span><small></small></button>`);
+    $(".lugar-nombre", b).textContent = l.nombre + " (" + l.detalle + ")";
+    let estado = "Se abre cuando juegues muy bien en " + LUGARES[n - 1 || 1].con + ".";
+    if (abierto) estado = mejor === 3 ? "¡Terminado con medalla de oro!" : mejor === 2 ? "Medalla de plata. Juégalo otra vez para ganar la de oro."
+      : mejor === 1 ? "Medalla de bronce. Juégalo otra vez para mejorarla." : "Todavía sin terminar.";
+    $("small", b).textContent = estado;
+    if (abierto && mejor) $(".lugar-nivel", b).insertAdjacentHTML("beforeend", discoMedalla(mejor));
     if (n === av.recomendado && !av.mejorar) b.insertAdjacentHTML("afterbegin", `<span class="lugar-marca">Yachi recomienda</span>`);
     if (!abierto) b.insertAdjacentHTML("beforeend", `<span class="candado">${arte.icono("candado")}</span>`);
+    b.setAttribute("aria-label", "Nivel " + n + ", " + l.nombre + ". " + estado);
     b.addEventListener("click", () => {
       if (!abierto) return;
       av.nivel = n;
@@ -496,10 +578,12 @@ function decir(nodo, texto) {
 function pintarLugar(nivel, cambiable) {
   const l = LUGARES[nivel];
   const b = $("#m-lugar");
+  const mejor = medallasNivel(datos.activo().historial)[nivel].mejor;
   b.innerHTML = `<span class="puntos" aria-hidden="true">${[1, 2, 3].map((n) => `<i class="${n <= nivel ? "si" : ""}"></i>`).join("")}</span>Nivel ${nivel} · ${l.nombre}` +
-    (cambiable ? `<span class="lugar-cambiar">${arte.icono("mapa")}<span>Cambiar</span></span>` : "");
+    (mejor ? discoMedalla(mejor, "chica") : "") + (cambiable ? `<span class="lugar-cambiar">${arte.icono("mapa")}<span>Niveles</span></span>` : "");
   b.disabled = !cambiable;
-  b.setAttribute("aria-label", "Nivel " + nivel + ": " + l.nombre + ", adivinanzas con " + l.detalle + (cambiable ? ". Toca para cambiar de lugar" : ""));
+  b.setAttribute("aria-label", "Nivel " + nivel + ": " + l.nombre + ", adivinanzas con " + l.detalle + (mejor ? ", medalla de " + MEDALLA_NIVEL[mejor] : "") +
+    (cambiable ? ". Toca para elegir otro nivel" : ""));
 }
 
 function cartelLugar(nivel, texto) {
@@ -623,11 +707,63 @@ export function alTerminarPartida(vista, registro) {
   datos.agregarPartida(registro);
   const despues = progreso(true);
   const nuevos = despues.accesorios.filter((a) => a.libre && !antes.accesorios.find((x) => x.id === a.id).libre);
-  nuevos.forEach((a) => cambiarRopa(e.ropa, a.id, true));
+  const medallas = despues.medallas.filter((m) => m.ganada && !antes.medallas.find((x) => x.id === m.id).ganada);
+  if (nuevos.length) e.ropaNueva = [...new Set((e.ropaNueva || []).concat(nuevos.map((a) => a.id)))];
   datos.guardar();
-  premio(vista, previa).then(() => {
+  premio(vista, previa).then(async () => {
+    if (enAventura && medallas.length && !registro.fin_aventura) {
+      av.anunciadas = (av.anunciadas || []).concat(medallas.map((m) => m.id));
+      datos.guardar();
+      if ((await avisoLogro(medallas, despues)) === "ropa") return ir("album", { pestana: "ropero", volver: "mapa" });
+    }
     if (enAventura) ir("mapa", { recien: true });
     else ir("docente");
+  });
+}
+
+const PRENDA = { chullo: ["el", "lo"], mono: ["el", "lo"], bufanda: ["la", "la"], lentes: ["los", "los"], sombrero: ["el", "lo"], birrete: ["el", "lo"],
+  corona: ["la", "la"], capa: ["la", "la"] };
+const conArticulo = (a) => (PRENDA[a.id] ? PRENDA[a.id][0] + " " : "") + a.nombre.toLocaleLowerCase("es-PE");
+const enLista = (l) => (l.length <= 1 ? l.join("") : l.slice(0, -1).join(", ") + " y " + l[l.length - 1]);
+
+function avisoLogro(medallas, pr) {
+  const prendas = medallas.map((m) => pr.accesorios.find((a) => a.id === m.premio)).filter(Boolean);
+  const una = prendas.length === 1 ? prendas[0] : null;
+  const texto = prendas.length ? "Ganaste " + enLista(prendas.map(conArticulo)) + " para Yachi." : "Ganaste una medalla nueva.";
+  const pregunta = una ? "¿Quieres ponérse" + PRENDA[una.id][1] + "?" : prendas.length ? "¿Quieres verla en Mi álbum?" : "";
+  return new Promise((resolver) => {
+    const velo = html(`<div class="premio logro-aviso" role="dialog" aria-modal="true" aria-label="Ganaste algo nuevo">${arte.rayos()}
+      <div class="premio-caja"><div class="premio-titulo">¡Bravo!</div><div class="logro-dibujos"></div><p class="premio-texto"></p>
+      <p class="logro-medalla"></p><div class="acciones"></div></div></div>`);
+    $(".premio-texto", velo).textContent = texto;
+    $(".logro-medalla", velo).textContent = (medallas.length === 1 ? "Medalla: " : "Medallas: ") + enLista(medallas.map((m) => "«" + m.nombre + "»")) + ".";
+    const dibujos = $(".logro-dibujos", velo);
+    medallas.forEach((m) => dibujos.insertAdjacentHTML("beforeend", arte.medalla(m.id, true)));
+    if (prendas.length) dibujos.insertAdjacentHTML("beforeend", arte.yachi(["feliz"].concat(prendas.map((a) => "con-" + a.id)).join(" ")));
+    const acciones = $(".acciones", velo);
+    const cerrar = (r) => {
+      audio.callar();
+      velo.remove();
+      resolver(r);
+    };
+    if (prendas.length) {
+      const b = html(`<button class="btn grande">${arte.icono("ropa")}<span></span></button>`);
+      $("span", b).textContent = una ? "Ponérse" + PRENDA[una.id][1] + " a Yachi" : "Ver la ropa nueva";
+      b.addEventListener("click", () => cerrar("ropa"));
+      acciones.appendChild(b);
+    }
+    const seguir = html(`<button class="btn ${prendas.length ? "blanco" : "grande"}">${prendas.length ? "Ahora no" : "Seguir"}${arte.icono("flecha")}</button>`);
+    seguir.addEventListener("click", () => cerrar("seguir"));
+    acciones.appendChild(seguir);
+    document.getElementById("capas").appendChild(velo);
+    const y = $(".logro-dibujos .yachi", velo);
+    if (y) {
+      const t = titere.animar(y, { estado: "feliz" });
+      if (t && !suave()) setTimeout(() => t.accion("celebra"), 450);
+    }
+    audio.sonidos.medalla();
+    if (!suave()) confeti(80);
+    audio.hablar("¡Bravo! " + texto + (pregunta ? " " + pregunta : ""));
   });
 }
 
@@ -667,11 +803,13 @@ function finAventura() {
   const e = datos.activo();
   const av = e.aventura;
   const pr = progreso(true);
-  const nuevas = pr.medallas.filter((x) => x.ganada && !(av.medallas || []).includes(x.id));
-  const completo = nuevas.some((x) => x.id === "album");
+  const todas = pr.medallas.filter((x) => x.ganada && !(av.medallas || []).includes(x.id));
+  const completo = todas.some((x) => x.id === "album");
+  const nuevas = todas.filter((x) => !(av.anunciadas || []).includes(x.id));
   const ultima = av.hechas.length ? pr.album.find((f) => f.clave === av.hechas[av.hechas.length - 1].clave) : null;
   const mejoradas = av.hechas.filter((h) => h.mejoro).length;
   const titulo = completo ? "¡Álbum completo!" : av.mejorar ? "¡Repaso completo!" : "¡Aventura completa!";
+  const ropaNueva = (e.ropaNueva || []).length > 0;
   let texto = completo ? "¡Juntaste las 24 figuritas! Yachi te da un diploma."
     : "Ganaste " + av.hechas.length + (av.hechas.length === 1 ? " figurita" : " figuritas") + ". Ya tienes " + pr.total + " de 24 en tu álbum.";
   if (av.mejorar && !completo) texto = mejoradas ? "Mejoraste " + mejoradas + (mejoradas === 1 ? " figurita" : " figuritas") + ". ¡Muy bien!"
@@ -688,6 +826,25 @@ function finAventura() {
     $(".fin-figs", velo).appendChild(f);
   });
   const logros = $(".fin-logros", velo);
+  let fraseNivel = "";
+  if (!av.mejorar && av.hechas.length) {
+    const medAv = Math.min(...av.hechas.map((h) => Number(h.estrellas) || 1));
+    const antes = medallasNivel(e.historial.filter((r) => r.aventura !== av.id))[av.nivel];
+    const l = LUGARES[av.nivel];
+    const r = html(`<div class="logro logro-nivel">${discoMedalla(medAv, "grande")}<div><small></small><b></b></div></div>`);
+    $("small", r).textContent = "Nivel " + av.nivel + " · " + l.nombre;
+    $("b", r).textContent = "Medalla de " + MEDALLA_NIVEL[medAv] + (antes.veces === 0 ? ": ¡nivel completado!" : medAv > antes.mejor ? ": ¡la mejoraste!" : "");
+    logros.appendChild(r);
+    fraseNivel = " Medalla de " + MEDALLA_NIVEL[medAv] + " " + l.en + "." + (medAv < 3 ? " Si lo juegas otra vez, puedes ganar " + (medAv === 2 ? "la de oro." : "una mejor.") : "");
+    const abiertosAhora = lugaresAbiertos();
+    if (av.abiertos && abiertosAhora > av.abiertos) {
+      const nuevo = LUGARES[abiertosAhora];
+      const u = html(`<div class="logro logro-nivel"><span class="nivel-candado" aria-hidden="true">${arte.icono("mapa")}</span><div><small>Nivel nuevo</small><b></b></div></div>`);
+      $("b", u).textContent = "¡Se abrió " + nuevo.con + "!";
+      logros.appendChild(u);
+      fraseNivel += " ¡Y se abrió " + nuevo.con + ", el nivel " + abiertosAhora + "!";
+    }
+  }
   nuevas.forEach((m) => {
     const l = html(`<div class="logro">${arte.medalla(m.id, true)}<div><small>Nueva medalla</small><b></b></div></div>`);
     $("b", l).textContent = m.nombre;
@@ -719,6 +876,7 @@ function finAventura() {
     cerrar("album");
     abrirDiploma();
   });
+  else if (ropaNueva) boton("grande", arte.icono("ropa") + "Ponerle la ropa nueva a Yachi", () => cerrar("album", { pestana: "ropero" }));
   else boton("grande", arte.icono("album") + "Ver mi álbum", () => cerrar("album", { pestana: ultima ? ultima.categoria : "animal" }));
   boton("blanco", arte.icono("jugar") + "Otra aventura", () => cerrar("otra"));
   boton("blanco", arte.icono("casa") + "Inicio", () => cerrar("inicio"));
@@ -727,7 +885,7 @@ function finAventura() {
   if (yf) yf.accion("celebra");
   audio.sonidos.medalla();
   confeti(completo ? 160 : 110);
-  audio.hablar(titulo + " " + texto + (nuevas.length && !completo ? " ¡Y ganaste una medalla!" : ""));
+  audio.hablar(titulo + " " + texto + fraseNivel + (nuevas.length && !completo ? " ¡Y ganaste una medalla!" : ""));
 }
 
 let pestana = "animal";
@@ -747,7 +905,10 @@ function montarAlbum() {
       <div class="pestanas" role="tablist" id="a-pestanas"></div>
       <div class="album-hoja" id="a-hoja" role="tabpanel"></div>
     </div>`;
-  $("#a-casa").addEventListener("click", () => ir("inicio"));
+  $("#a-casa").addEventListener("click", () => {
+    if (volverA === "mapa" && enCurso(datos.activo().aventura)) ir("mapa");
+    else ir("inicio");
+  });
   $("#a-mejorar").addEventListener("click", () => mejorarFiguritas(progreso().album.filter((f) => f.mejor === 1 || f.mejor === 2)));
   $("#a-pestanas").addEventListener("click", (ev) => {
     const b = ev.target.closest(".pestana");
@@ -758,8 +919,16 @@ function montarAlbum() {
   });
 }
 
+let volverA = "inicio";
+
 function mostrarAlbum(params) {
   if (params.pestana) pestana = params.pestana;
+  volverA = params.volver || "inicio";
+  const casa = $("#a-casa");
+  const aMapa = volverA === "mapa";
+  casa.innerHTML = arte.icono(aMapa ? "mapa" : "casa");
+  casa.setAttribute("aria-label", aMapa ? "Volver a la aventura" : "Volver al inicio");
+  casa.title = aMapa ? "Volver a la aventura" : "Volver al inicio";
   progreso(true);
   pintarAlbum();
 }
@@ -777,7 +946,7 @@ function pintarAlbum() {
   $("#a-barra").style.width = Math.round((100 * pr.total) / 24) + "%";
   const med = pr.medallas.filter((x) => x.ganada).length;
   const tabs = [["animal", "Animales", pr.categorias.animal.tiene + "/12", "estrella"], ["objeto", "Objetos", pr.categorias.objeto.tiene + "/12", "estrella"],
-    ["medallas", "Medallas", med + "/" + pr.medallas.length, "medalla"], ["ropero", "Ropa de Yachi", "", "ropa"]];
+    ["medallas", "Medallas", med + "/" + pr.medallas.length, "medalla"], ["ropero", "Ropa de Yachi", (e.ropaNueva || []).length ? "¡Nueva!" : "", "ropa"]];
   $("#a-pestanas").innerHTML = tabs.map(([p, nombre, cuenta, ic]) =>
     `<button class="pestana" role="tab" data-p="${p}" aria-selected="${p === pestana}">${arte.icono(ic)}${nombre}${cuenta ? ` <small>${cuenta}</small>` : ""}</button>`).join("");
   const hoja = $("#a-hoja");
@@ -861,6 +1030,14 @@ function pintarMedallas(hoja, pr) {
 
 function pintarRopero(hoja, pr) {
   const e = datos.activo();
+  const nuevas = new Set(e.ropaNueva || []);
+  if (nuevas.size) {
+    const aviso = el("p", "ropero-aviso", nuevas.size === 1 ? "¡Tienes ropa nueva! Tócala para ponérsela a Yachi." : "¡Tienes ropa nueva! Toca cada prenda para ponérsela a Yachi.");
+    hoja.appendChild(aviso);
+    audio.hablar(aviso.textContent);
+    e.ropaNueva = [];
+    datos.guardar();
+  }
   const caja = html(`<div class="ropero"><div class="ropero-yachi">${arte.yachi("feliz")}</div><div class="ropero-lista"></div></div>`);
   const y = $(".yachi", caja);
   const lista = $(".ropero-lista", caja);
@@ -874,6 +1051,10 @@ function pintarRopero(hoja, pr) {
       ${a.libre ? "" : `<span class="candado">${arte.icono("candado")}</span>`}</button>`);
     $("b", b).textContent = a.nombre;
     $("small", b).textContent = a.libre ? "Toca para ponerlo o quitarlo" : "Para ganarlo: " + a.requisito.toLowerCase();
+    if (nuevas.has(a.id)) {
+      b.classList.add("nueva");
+      b.insertAdjacentHTML("beforeend", `<span class="prenda-nueva">¡Nueva!</span>`);
+    }
     b.addEventListener("click", () => {
       cambiarRopa(e.ropa, a.id);
       datos.guardar();

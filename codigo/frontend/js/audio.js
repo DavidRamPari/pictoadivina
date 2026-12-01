@@ -62,16 +62,33 @@ export const sonidos = {
   amanecer: () => tonos([392, 523, 659, 784], 0.16, "sine", 0.09),
 };
 
+const LOCALES = { "es-PE": 14, "es-MX": 12, "es-US": 11, "es-419": 10, "es-CO": 9, "es-AR": 8, "es-CL": 8, "es-EC": 8, "es-BO": 8, "es-VE": 7, "es-ES": 4 };
+
+function puntaje(v) {
+  const n = (v.name || "").toLowerCase();
+  const lang = (v.lang || "").replace("_", "-");
+  let p = LOCALES[Object.keys(LOCALES).find((k) => lang.startsWith(k))] || (lang.startsWith("es") ? 5 : -100);
+  if (/natural|neural|online/.test(n)) p += 100;
+  else if (/premium|enhanced|mejorad/.test(n)) p += 70;
+  else if (/google/.test(n)) p += 55;
+  else if (v.localService === false) p += 30;
+  if (/sabina|helena|laura|pablo|raul|raúl|hilda|espeak|e-speak/.test(n)) p -= 40;
+  return p;
+}
+
+export function vocesEspanol() {
+  if (!("speechSynthesis" in window)) return [];
+  return speechSynthesis.getVoices().filter((v) => (v.lang || "").toLowerCase().startsWith("es")).sort((a, b) => puntaje(b) - puntaje(a));
+}
+
 export function elegirVoz() {
   if (!("speechSynthesis" in window)) return;
-  const voces = speechSynthesis.getVoices();
-  voz = null;
-  for (const pref of ["es-PE", "es-MX", "es-US", "es-419", "es-CO", "es-ES"]) {
-    voz = voces.find((v) => v.lang && v.lang.replace("_", "-").startsWith(pref)) || null;
-    if (voz) break;
-  }
-  if (!voz) voz = voces.find((v) => v.lang && v.lang.startsWith("es")) || null;
+  const voces = vocesEspanol();
+  const elegida = ajustes().vozNombre;
+  voz = (elegida && voces.find((v) => v.name === elegida)) || voces[0] || null;
 }
+
+export const vozActual = () => voz;
 
 export function callar() {
   if (soltar) soltar();
@@ -94,8 +111,8 @@ export function hablar(texto) {
     const u = new SpeechSynthesisUtterance(texto);
     u.lang = voz ? voz.lang : "es-MX";
     if (voz) u.voice = voz;
-    u.rate = 0.9;
-    u.pitch = 1.08;
+    u.rate = 0.94;
+    u.pitch = voz && /natural|neural|online/i.test(voz.name) ? 1.06 : 1.12;
     let reloj = 0;
     const fin = () => {
       clearTimeout(reloj);
