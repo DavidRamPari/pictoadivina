@@ -24,7 +24,7 @@ Curso Inteligencia Artificial (1ASI0404), UPC, ciclo 2026-20, NRC 9138, Grupo 3.
 | `codigo/ia_models/` | Notebooks de formalización, entrenamiento y evaluación, tabla Q final y resultados en CSV |
 | `datos/` | Catálogo de 100 pictogramas, 24 escenarios oficiales, banco de 216 escenarios y tableros de entrenamiento |
 | `docs/` | Informe final, manual de usuario y figuras |
-| `video/` | Página con el video demostrativo |
+| `video/` | Video demostrativo de una partida completa (`PictoAdivina_video_demo.mp4`) y la página que lo muestra |
 | `servidor.py`, `jugar.bat`, `jugar.sh` | Servidor local para jugar en la computadora |
 | `index.html`, `sw.js`, `netlify.toml`, `_headers`, `_redirects` | Entrada del sitio, funcionamiento sin conexión y configuración de Netlify |
 
